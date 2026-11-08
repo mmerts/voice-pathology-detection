@@ -90,7 +90,7 @@ Frame-level values are reduced to one vector per recording by their mean and sta
 
 \textit{Anticipated difficulties.} The data set is small and unbalanced, so the CNN is kept compact and trained with class weights and early stopping. Pitch tracking can fail on strongly disordered voices; such frames are excluded from jitter and shimmer, and the share of excluded frames becomes an extra feature. The two databases differ in sampling rate, which is why E2 is run entirely at 8\,kHz.
 
-\textit{Work plan and deliverables.} The work proceeds in four stages. First, the SVD and VOICED subsets are prepared and every analysis block is implemented and verified by its unit tests. Second, the speaker-disjoint fold framework and the GMM reference system are built. Third, the CNN and MLP branches and the fused model are trained, followed by the branch-removal runs and experiments E2 and E3. Finally, the results are written up as a conference-style paper together with the cleaned code. The final report will contain one table comparing the reference system, each single branch and the fused model under E1 and E2, which answers Q1--Q3 directly.
+\textit{Work plan and deliverables.} (1)~prepare the data and implement and test the analysis blocks; (2)~build the fold framework and the GMM reference; (3)~train the fused model and run the branch-removal runs, E2 and E3; (4)~write the paper and clean the code. One final table compares all systems under E1 and E2 and answers Q1--Q3.
 
 \begin{thebibliography}{9}
 \bibitem{huckvale2021}
