@@ -90,6 +90,10 @@ def main():
     # files of the same subset and seed must describe the same recordings and folds
     for name, d in runs.items():
         m = pattern.fullmatch(name)
+        if m and m[1] in ("fusion_sexbal", "fusion_sizectrl") and f"fusion_seed{m[3]}" in runs:
+            f = runs[f"fusion_seed{m[3]}"]
+            assert np.array_equal(d["ids"], f["ids"]), f"{name}: ids differ from fusion"
+            assert np.array_equal(d["P1_fold"], f["P1_fold"]), f"{name}: P1 folds differ from fusion"
         if m and m[1] == "baseline" and f"fusion{m[2] or ''}_seed{m[3]}" in runs:
             f = runs[f"fusion{m[2] or ''}_seed{m[3]}"]
             assert np.array_equal(d["ids"], f["ids"]), f"{name}: ids differ from fusion"
@@ -184,8 +188,14 @@ def main():
             folds_of = defaultdict(set)
             for s_, f_ in zip(spk, fold):
                 folds_of[s_].add(f_)
-            leak = np.mean([len(folds_of[s_]) > 1 for s_ in spk])
-            print(f"  {name}: {100 * leak:.1f} % of recordings have their speaker in another P5 fold")
+            exposed = np.array([len(folds_of[s_]) > 1 for s_ in spk])
+            print(f"  {name}: {100 * exposed.mean():.1f} % of recordings have their speaker in another "
+                  f"P5 fold ({(d['y'][exposed] == 0).sum()} healthy, {(d['y'][exposed] == 1).sum()} "
+                  f"pathological); scored on those recordings only:")
+            for (p, model), s in sorted(models_of(name, d).items()):
+                res = summary(d["y"][exposed], s[exposed], threshold(model))
+                print(f"    {p} {model:9s} UAR {100 * res['uar']:5.2f}  sens {100 * res['sens']:5.1f}  "
+                      f"spec {100 * res['spec']:5.1f}")
 
     singing_only(runs, pattern)
 
