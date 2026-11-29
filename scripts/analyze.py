@@ -178,6 +178,44 @@ def main():
             diff = [100 * (B[s][0]["uar"] - A[s][0]["uar"]) for s in common]
             print(f"  {subset:10s} {model:9s} " + ", ".join(f"{x:+.2f}" for x in diff)
                   + f"  (seeds {common})")
+    for name, d in runs.items():
+        if "P5_fold" in d:
+            spk, fold = d["speaker"], d["P5_fold"]
+            folds_of = defaultdict(set)
+            for s_, f_ in zip(spk, fold):
+                folds_of[s_].add(f_)
+            leak = np.mean([len(folds_of[s_]) > 1 for s_ in spk])
+            print(f"  {name}: {100 * leak:.1f} % of recordings have their speaker in another P5 fold")
+
+    singing_only(runs, pattern)
+
+
+def singing_only(runs, pattern):
+    """5. Scoring without the 15 sessions whose only diagnosis is 'Gesangsstimme' (singing voice).
+
+    The models were trained with them; they are only left out of the scoring. The age+sex
+    reference is treated the same way (fitted on everything, scored without them).
+    """
+    from vpd.data.svd import build_index
+    diag = {str(r["session_id"]): r["diagnosis"].strip() for r in build_index(str(ROOT / "data"))}
+    print("\n5. Scoring-only exclusion of the 'Gesangsstimme'-only sessions (models not retrained)")
+    for name, d in runs.items():
+        if name.startswith("cross"):
+            continue
+        ids = [str(i) for i in d["ids"]]
+        assert all(i in diag for i in ids), f"{name}: ids missing from the SVD index"
+        drop = np.array([diag[i] == "Gesangsstimme" for i in ids])
+        print(f"{name}: {drop.sum()} such sessions, ages {sorted(d['age'][drop].astype(int).tolist())}")
+        scores = models_of(name, d)
+        if "P1_fold" in d:
+            scores[("P1", "age+sex")] = agesex_scores(d, d["P1_fold"])
+        for (p, model), s in sorted(scores.items()):
+            thr = threshold(model)
+            full = summary(d["y"], s, thr)["uar"]
+            kept = summary(d["y"][~drop], s[~drop], thr)["uar"]
+            called = int(((s[drop] >= thr) if thr == 0.5 else (s[drop] > thr)).sum())
+            print(f"  {p} {model:9s} UAR {100 * full:5.2f} → {100 * kept:5.2f} "
+                  f"({100 * (kept - full):+.2f}); called pathological {called}/{drop.sum()}")
 
 
 if __name__ == "__main__":
