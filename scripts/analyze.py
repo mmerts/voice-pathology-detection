@@ -84,7 +84,7 @@ def main():
     runs = {p.stem: load(p) for p in sorted(RUNS.glob("*.npz"))}
     if not runs:
         sys.exit("no runs/*.npz yet")
-    pattern = re.compile(r"(baseline|fusion|fusion_sexbal|fusion_sizectrl|cross)(_matched)?_seed(\d+)")
+    pattern = re.compile(r"(baseline|fusion|fusion_sexbal|fusion_sizectrl|cross|crossnorm)(_matched)?_seed(\d+)")
     by_seed = defaultdict(dict)   # (subset, protocol, model) -> {seed: summary}
 
     # files of the same subset and seed must describe the same recordings and folds
@@ -104,8 +104,8 @@ def main():
     print("1-2. Overall results (age+sex reference recomputed on the same folds)")
     for name, d in runs.items():
         m = pattern.fullmatch(name)
-        subset = ("P6 matched" if m[2] else {"fusion_sexbal": "sex-bal", "fusion_sizectrl": "size-ctrl"}
-                  .get(m[1], "all")) if m else "all"
+        subset = ("P6 matched" if m[2] else {"fusion_sexbal": "sex-bal", "fusion_sizectrl": "size-ctrl",
+                                     "crossnorm": "level-norm"}.get(m[1], "all")) if m else "all"
         if np.isnan(d["age"]).any():
             print(f"  warning: {name} has {np.isnan(d['age']).sum()} recordings without age")
         print(f"{name}  ({subset})")

@@ -86,8 +86,10 @@ docs/proposal/           proposal (LaTeX source, figure, PDF)
 The healthy SVD speakers are much younger than the pathological ones: median age 22
 (IQR 20–31) against 52 (IQR 38–62). A classifier that sees only age and sex therefore
 separates the classes well on the P1 folds, so a P1 score alone does not show that a model
-detects pathology from the voice. P6 removes this shortcut: on the matched subset the
-age+sex classifier is close to chance, and every model is compared with it on the same folds.
+detects pathology from the voice. Estevez et al. (arXiv:2504.08997, 2025, Sec. 4.1) report the
+same effect on SVD phrases: a random forest on age range and gender alone reaches 83 % UAR.
+P6 removes this shortcut: on the matched subset the age+sex classifier scores at or below
+chance (about 45 % UAR over three seeds), and every model is compared with it on the same folds.
 Matching also changes the patient group: the matched pathological recordings are younger
 (median 32 against 52) and have a different diagnosis mix (more hyperfunctional dysphonia,
 fewer recurrent-nerve paralyses). A drop from P1 to P6 therefore reflects both the removed age
@@ -106,6 +108,18 @@ assigned by speaker number, UAR, /a/ at neutral pitch. With all pathologies they
 (ResNet), against 77 % and 94 % in the original CNN and ResNet papers (Table 3). On their
 organic-pathology subset the /a/ results are 73.49 % (SVM), 69.71 % (CNN) and 70.87 % (ResNet).
 These are the numbers our P1 results are compared with, on the all-pathologies setting.
+
+Differences from their setup, as described in the paper:
+- Data: they used all sessions, up to 869 healthy; the Zenodo release has /a/ audio for 687
+  healthy sessions (see `data/README.md`).
+- Pre-processing: they resampled to 20 kHz (SVM) or 16 kHz (CNNs) and normalized every
+  recording to −20 dB RMS. We resample to 16 kHz and do not normalize the level.
+- Folds: they assigned recordings to folds by speaker number; the exact rule and any
+  stratification are not given. We use stratified speaker-grouped folds (`StratifiedGroupKFold`).
+- Class imbalance: their CNNs used sample weights (not stated for the SVM); we weight the loss.
+- CNN input: a 224×224×3 image (amplitude and two time derivatives) with data augmentation;
+  ours is a 40×100 log-mel excerpt without augmentation.
+- The paper gives the age ranges of the two groups but does not analyze age as a confound.
 
 ## Deviations from the proposal
 

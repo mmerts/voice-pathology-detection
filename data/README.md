@@ -26,6 +26,11 @@ data/
   1853 speakers. 263 sessions are filed under more than one diagnosis; `src/vpd/data/svd.py`
   merges them. 21 speakers have both a healthy and a pathological session, so folds must be
   built by speaker, not by session.
+- Audio: the normal-pitch /a/ exists for 2041 sessions (687 healthy, 1354 pathological). The
+  other 182 healthy sessions have no audio in the Zenodo release (checked in `data.zip` and
+  `healthy.zip` on 30 Nov 2026). They form one block: session ids 2612–2797, recorded
+  February–June 1998, almost all men. The reason they are missing is not known. Huckvale and
+  Buciuleac (2021) worked with up to 869 healthy sessions, so their data set is larger than ours.
 - Some sessions carry a note in `remarks/<session>-remarks.txt`, for example that the normal-pitch
   /a/ was also labelled as low pitch.
 
