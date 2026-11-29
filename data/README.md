@@ -24,7 +24,7 @@ data/
 - `.nsp` is CSL's IFF format (16-bit mono, 50 kHz); the script converts it to `.wav` itself.
 - Counts from the overview files: 2225 sessions (869 healthy, 1356 pathological) from
   1853 speakers. 263 sessions are filed under more than one diagnosis; `src/vpd/data/svd.py`
-  merges them. 3 speakers have both a healthy and a pathological session, so folds must be
+  merges them. 21 speakers have both a healthy and a pathological session, so folds must be
   built by speaker, not by session.
 - Some sessions carry a note in `remarks/<session>-remarks.txt`, for example that the normal-pitch
   /a/ was also labelled as low pitch.
