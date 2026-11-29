@@ -25,9 +25,19 @@ def test_jitter_and_shimmer():
 
 def test_glottal_cycles_of_pulse_train():
     # Pulses every 100 samples (160 Hz at 16 kHz) with alternating heights 1.0 / 0.8.
-    x = np.zeros(1000)
-    x[5::100] = [1.0, 0.8] * 5
+    x = np.zeros(2000)
+    x[50::100] = [1.0, 0.8] * 10
     T, A = P.glottal_cycles(x, FS, f0=160.0)
-    np.testing.assert_allclose(T, 100 / FS)
-    np.testing.assert_allclose(A, [1.0, 0.8] * 5)
+    assert len(A) == len(T) + 1 and len(T) >= 15
+    np.testing.assert_allclose(T, 100 / FS, rtol=1e-3)
+    assert set(np.round(A, 6)) == {1.0, 0.8}
     np.testing.assert_allclose(P.shimmer_local(A), 0.2 / 0.9)
+
+
+def test_jitter_of_pure_tone_is_near_zero():
+    # 173.3 Hz has a period of 92.3 samples at 16 kHz: peaks fall between samples, and
+    # rounding them to whole samples would report about 0.5 % jitter for a perfect tone.
+    t = np.arange(FS // 2) / FS
+    T, A = P.glottal_cycles(np.sin(2 * np.pi * 173.3 * t), FS, f0=173.3)
+    assert P.jitter_local(T) < 0.001
+    assert P.shimmer_local(A) < 0.001
