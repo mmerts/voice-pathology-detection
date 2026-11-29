@@ -202,7 +202,8 @@ def main():
 
 
 GROUPS = ("Rekurrensparese", "Hyperfunktionelle Dysphonie", "Laryngitis",
-          "Funktionelle Dysphonie", "Dysphonie")   # single diagnoses with >= 100 recordings
+          "Funktionelle Dysphonie", "Dysphonie")   # five most frequent diagnoses (as sole diagnosis
+                                                    # 197, 143, 82, 75, 70 of the 1354 recordings)
 BANDS = ((0, 30), (30, 45), (45, 60), (60, 120))
 
 
@@ -255,6 +256,13 @@ def post_hoc(runs):
                     lo, hi = boot_ci(delta[k], spk[k], rng, 500)
                     parts.append(f"{cname} {ename} {delta[k].mean():+.3f} [{lo:+.3f}, {hi:+.3f}] n={k.sum()}")
             print(f"    {model:9s} " + " | ".join(parts))
+            # leakage = extra change on exposed pathological recordings (the two groups share no
+            # speaker, so their bootstrap draws are independent)
+            ke, kn = (y == 1) & exposed, (y == 1) & ~exposed
+            ex = [np.mean(delta[ke][rng.integers(0, ke.sum(), ke.sum())])
+                  - np.mean(delta[kn][rng.integers(0, kn.sum(), kn.sum())]) for _ in range(2000)]
+            print(f"    {'':9s} excess on exposed pathological: {delta[ke].mean() - delta[kn].mean():+.3f} "
+                  f"[{np.percentile(ex, 2.5):+.3f}, {np.percentile(ex, 97.5):+.3f}] (recording bootstrap)")
 
     # 6b-c. sensitivity/specificity by age band (P1), and the Gesangsstimme-only sessions
     for name, d in runs.items():

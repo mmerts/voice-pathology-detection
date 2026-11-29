@@ -91,8 +91,9 @@ age+sex classifier is close to chance, and every model is compared with it on th
 Matching also changes the patient group: the matched pathological recordings are younger
 (median 32 against 52) and have a different diagnosis mix (more hyperfunctional dysphonia,
 fewer recurrent-nerve paralyses). A drop from P1 to P6 therefore reflects both the removed age
-shortcut and the different patients; `scripts/analyze.py` reweights P6 sensitivity to the
-all-data diagnosis mix to separate the two (post hoc).
+shortcut and the different patients. `scripts/analyze.py` (post hoc) reweights P6 sensitivity
+to the all-data diagnosis mix; this adjusts for the diagnosis mix only, not for the younger age
+of the matched patients.
 
 Primary metric: unweighted average recall (UAR). Also reported: F1, sensitivity, specificity, and ROC AUC.
 
