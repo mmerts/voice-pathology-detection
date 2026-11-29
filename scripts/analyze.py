@@ -6,7 +6,8 @@ Prints, for every saved run:
   1. UAR, sensitivity, specificity and ROC AUC of every model (must match the run logs)
   2. the age+sex reference on the same folds (logistic regression, as in run_cross.py)
   3. results by sex (P3), for all recordings and for the age/sex-matched subset P6
-  4. mean ± sd over seeds, and paired differences within a seed (folds are shared)
+  4. mean ± sd over seeds, paired differences within a seed (folds are shared), and the
+     speaker-leakage gap P5 − P1
 
 Decision rules: GMM log-likelihood ratio and logistic-regression scores use > 0,
 fusion probabilities use >= 0.5, as in the training scripts.
@@ -38,12 +39,14 @@ def threshold(model):
 def summary(y, score, thr):
     pred = (score >= thr).astype(int) if thr == 0.5 else (score > thr).astype(int)
     return dict(n0=int((y == 0).sum()), n1=int((y == 1).sum()), uar=E.uar(y, pred),
-                sens=E.sensitivity(y, pred), spec=E.specificity(y, pred), auc=E.roc_auc(y, score))
+                sens=E.sensitivity(y, pred), spec=E.specificity(y, pred), f1=E.f1(y, pred),
+                auc=E.roc_auc(y, score))
 
 
 def row(label, s):
     return (f"  {label:28s} n {s['n0']:4d}/{s['n1']:4d}  UAR {100 * s['uar']:5.2f}  "
-            f"sens {100 * s['sens']:5.1f}  spec {100 * s['spec']:5.1f}  AUC {100 * s['auc']:5.1f}")
+            f"sens {100 * s['sens']:5.1f}  spec {100 * s['spec']:5.1f}  F1 {100 * s['f1']:5.1f}  "
+            f"AUC {100 * s['auc']:5.1f}")
 
 
 def meta(age, sex):
@@ -117,7 +120,10 @@ def main():
         if name.startswith("cross"):
             continue
         print(name)
-        for (p, model), s in sorted(models_of(name, d).items()):
+        scores = models_of(name, d)
+        if "P1_fold" in d:
+            scores[("P1", "age+sex")] = agesex_scores(d, d["P1_fold"])
+        for (p, model), s in sorted(scores.items()):
             if p != "P1":
                 continue
             for sex, label in (("m", "men"), ("w", "women")):
@@ -129,8 +135,12 @@ def main():
     for (subset, p, model), seeds in sorted(by_seed.items()):
         u = np.array([r[0]["uar"] for r in seeds.values()])
         a = np.array([r[0]["auc"] for r in seeds.values()])
-        print(f"  {subset:10s} {p} {model:9s} seeds {sorted(seeds)}  UAR {100 * u.mean():5.2f} ± "
-              f"{100 * u.std():4.2f}  AUC {100 * a.mean():5.1f} ± {100 * a.std():3.1f}")
+        if len(u) > 1:   # sample standard deviation over seeds
+            print(f"  {subset:10s} {p} {model:9s} seeds {sorted(seeds)}  UAR {100 * u.mean():5.2f} ± "
+                  f"{100 * u.std(ddof=1):4.2f}  AUC {100 * a.mean():5.1f} ± {100 * a.std(ddof=1):3.1f}")
+        else:
+            print(f"  {subset:10s} {p} {model:9s} seeds {sorted(seeds)}  UAR {100 * u[0]:5.2f}  "
+                  f"AUC {100 * a[0]:5.1f}  (one seed)")
     print("  paired UAR differences within a seed:")
     for subset in ("all", "P6 matched"):
         for a, b in (("full", "cnn"), ("full", "gmm"), ("full", "age+sex"), ("gmm", "age+sex")):
@@ -140,6 +150,14 @@ def main():
                 diff = [100 * (A[s][0]["uar"] - B[s][0]["uar"]) for s in common]
                 print(f"  {subset:10s} P1 {a} − {b}: " + ", ".join(f"{x:+.2f}" for x in diff)
                       + f"  (seeds {common})")
+    print("  speaker leakage, P5 − P1 UAR within a seed:")
+    for (subset, p, model), A in sorted(by_seed.items()):
+        B = by_seed.get((subset, "P5", model), {}) if p == "P1" else {}
+        common = sorted(set(A) & set(B))
+        if common:
+            diff = [100 * (B[s][0]["uar"] - A[s][0]["uar"]) for s in common]
+            print(f"  {subset:10s} {model:9s} " + ", ".join(f"{x:+.2f}" for x in diff)
+                  + f"  (seeds {common})")
 
 
 if __name__ == "__main__":
