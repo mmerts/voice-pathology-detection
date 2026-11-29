@@ -73,6 +73,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--components", type=int, default=None,
                     help="fix the number of components instead of choosing it per fold")
+    ap.add_argument("--seed", type=int, default=config.SEED,
+                    help="seed for the folds, the matched subset and the models")
     ap.add_argument("--matched", action="store_true",
                     help="use the age- and sex-matched subset (P6) instead of all recordings")
     args = ap.parse_args()
@@ -80,7 +82,7 @@ def main():
     index = build_index("data")
     if args.matched:
         keep = age_sex_matched(np.array([r["age"] for r in index]), np.array([r["sex"] for r in index]),
-                               np.array([r["label"] for r in index]), seed=config.SEED)
+                               np.array([r["label"] for r in index]), seed=args.seed)
         index = [index[i] for i in keep]
     y = np.array([r["label"] for r in index])
     spk = np.array([r["speaker_id"] for r in index])
@@ -88,8 +90,8 @@ def main():
           f"{len(set(spk))} speakers")
     feats = [features(r["path"]) for r in index]
 
-    for name, folds in [("P1 speaker folds", speaker_folds(y, spk, config.N_FOLDS, config.SEED)),
-                        ("P5 record folds ", record_folds(y, config.N_FOLDS, config.SEED))]:
+    for name, folds in [("P1 speaker folds", speaker_folds(y, spk, config.N_FOLDS, args.seed)),
+                        ("P5 record folds ", record_folds(y, config.N_FOLDS, args.seed))]:
         preds, per_fold, chosen = run(feats, y, spk, folds, args.components)
         print(f"{name}: components {chosen}, UAR {100 * E.uar(y, preds):.2f} % (folds {100 * np.mean(per_fold):.2f} "
               f"± {100 * np.std(per_fold):.2f}), sens {100 * E.sensitivity(y, preds):.1f} %, "

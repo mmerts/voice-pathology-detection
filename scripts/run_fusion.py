@@ -130,11 +130,11 @@ def train_one(variant, mels, feats, y, spk, tr, te, seed, epochs=60, patience=10
     return predict(te)
 
 
-def evaluate(variant, mels, feats, y, spk, folds):
+def evaluate(variant, mels, feats, y, spk, folds, seed):
     prob = np.zeros(len(y))
     per_fold = []
     for k, (tr, te) in enumerate(folds):
-        prob[te] = train_one(variant, mels, feats, y, spk, tr, te, seed=config.SEED + k)
+        prob[te] = train_one(variant, mels, feats, y, spk, tr, te, seed=seed * 100 + k)
         per_fold.append(E.uar(y[te], (prob[te] >= 0.5).astype(int)))
     pred = (prob >= 0.5).astype(int)
     return pred, per_fold
@@ -145,6 +145,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", nargs="+", default=["cnn", "envelope", "source", "full"])
     ap.add_argument("--leaky", action="store_true", help="also run record-level folds (P5)")
+    ap.add_argument("--seed", type=int, default=config.SEED,
+                    help="seed for the folds, the matched subset and the models")
     ap.add_argument("--matched", action="store_true",
                     help="use the age- and sex-matched subset (P6) instead of all recordings")
     args = ap.parse_args()
@@ -157,20 +159,20 @@ def main():
     mels, env, src = cached_features(index)
     if args.matched:
         keep = age_sex_matched(np.array([r["age"] for r in index]),
-                               np.array([r["sex"] for r in index]), y, seed=config.SEED)
+                               np.array([r["sex"] for r in index]), y, seed=args.seed)
         index = [index[i] for i in keep]
         mels, env, src, y, spk = [mels[i] for i in keep], env[keep], src[keep], y[keep], spk[keep]
         print(f"P6 age/sex-matched subset: {len(y)} recordings ({(y == 0).sum()} healthy)")
     feats_of = {"cnn": env[:, :0], "envelope": env, "source": src,
                 "full": np.hstack([env, src])}
 
-    protocols = [("P1", speaker_folds(y, spk, config.N_FOLDS, config.SEED))]
+    protocols = [("P1", speaker_folds(y, spk, config.N_FOLDS, args.seed))]
     if args.leaky:
-        protocols.append(("P5", record_folds(y, config.N_FOLDS, config.SEED)))
+        protocols.append(("P5", record_folds(y, config.N_FOLDS, args.seed)))
     for pname, folds in protocols:
         for v in args.variants:
             t0 = time.time()
-            pred, per_fold = evaluate(v, mels, feats_of[v], y, spk, folds)
+            pred, per_fold = evaluate(v, mels, feats_of[v], y, spk, folds, args.seed)
             print(f"{pname} {v:9s} UAR {100 * E.uar(y, pred):.2f} % "
                   f"(folds {100 * np.mean(per_fold):.2f} ± {100 * np.std(per_fold):.2f}), "
                   f"sens {100 * E.sensitivity(y, pred):.1f} %, spec {100 * E.specificity(y, pred):.1f} %"

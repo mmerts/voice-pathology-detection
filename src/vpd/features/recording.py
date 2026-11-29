@@ -37,8 +37,12 @@ def _kurtosis(e: np.ndarray) -> float:
 ENVELOPE, SOURCE = "envelope", "source"
 
 
-def handcrafted(x: np.ndarray, fs: int = config.FS) -> dict[str, np.ndarray]:
-    """Return {"envelope": vector, "source": vector} for one recording."""
+def handcrafted(x: np.ndarray, fs: int = config.FS,
+                lpc_order: int = config.LPC_ORDER) -> dict[str, np.ndarray]:
+    """Return {"envelope": vector, "source": vector} for one recording.
+
+    Use a lower lpc_order at 8 kHz (fs/1000 + 2, i.e. 10), as in the cross-database test P2.
+    """
     frame_len = round(config.FRAME_MS * fs / 1000)
     hop = round(config.HOP_MS * fs / 1000)
 
@@ -50,7 +54,7 @@ def handcrafted(x: np.ndarray, fs: int = config.FS) -> dict[str, np.ndarray]:
     voiced = energy > 0.01 * energy.max()            # skip near-silent frames for LPC
     F, B, res_energy, kurt = [], [], [], []
     for fr in frames[voiced]:
-        a, err = lpc(fr, config.LPC_ORDER)
+        a, err = lpc(fr, lpc_order)
         f, b = formants(a, fs, n=3)
         F.append(f)
         B.append(b)
