@@ -3,9 +3,9 @@
     python scripts/run_baseline.py [--components 16]
 
 Features: 13 MFCC + 13 deltas per 25 ms frame, at 16 kHz. Each fold standardizes the features
-with training-fold statistics. A recording is called pathological when its mean frame
-log-likelihood ratio exceeds a threshold; the threshold is the one that maximizes UAR on the
-training recordings of the same fold, so the test fold is never used to tune it.
+with training-fold statistics. As in the proposal, a recording goes to the class with the larger
+log-likelihood over its frames (log-likelihood ratio > 0), and the number of mixture components
+is chosen by an inner speaker-independent cross-validation on the training fold.
 """
 import argparse
 import sys
@@ -37,31 +37,42 @@ def features(path: str) -> np.ndarray:
     return np.hstack([C, deltas(C, config.DELTA_N)])
 
 
-def best_threshold(scores, y):
-    cands = np.unique(scores)
-    return max(cands, key=lambda t: E.uar(y, (scores >= t).astype(int)))
+COMPONENTS = (4, 8, 16, 32)
 
 
-def run(feats, y, folds, k):
+def fit_predict(feats, y, tr, te, k):
+    mu = np.vstack([feats[i] for i in tr]).mean(0)
+    sd = np.vstack([feats[i] for i in tr]).std(0) + 1e-8
+    m = GMMBaseline(k).fit([(feats[i] - mu) / sd for i in tr], y[tr])
+    return np.array([m.score((feats[i] - mu) / sd) > 0 for i in te], dtype=int)
+
+
+def choose_components(feats, y, spk, tr):
+    inner = speaker_folds(y[tr], spk[tr], 3, config.SEED)
+    def inner_uar(k):
+        pred = np.zeros(len(tr), dtype=int)
+        for itr, ite in inner:
+            pred[ite] = fit_predict(feats, y, tr[itr], tr[ite], k)
+        return E.uar(y[tr], pred)
+    return max(COMPONENTS, key=inner_uar)
+
+
+def run(feats, y, spk, folds, fixed_k=None):
     preds = np.zeros(len(y), dtype=int)
-    per_fold = []
+    per_fold, chosen = [], []
     for tr, te in folds:
-        mu = np.vstack([feats[i] for i in tr]).mean(0)
-        sd = np.vstack([feats[i] for i in tr]).std(0) + 1e-8
-        z = [(f - mu) / sd for f in feats]
-        m = GMMBaseline(k).fit([z[i] for i in tr], y[tr])
-        s_tr = np.array([m.score(z[i]) for i in tr])
-        t = best_threshold(s_tr, y[tr])
-        p = (np.array([m.score(z[i]) for i in te]) >= t).astype(int)
-        preds[te] = p
-        per_fold.append(E.uar(y[te], p))
-    return preds, per_fold
+        k = fixed_k or choose_components(feats, y, spk, tr)
+        chosen.append(k)
+        preds[te] = fit_predict(feats, y, tr, te, k)
+        per_fold.append(E.uar(y[te], preds[te]))
+    return preds, per_fold, chosen
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--components", type=int, default=16)
+    ap.add_argument("--components", type=int, default=None,
+                    help="fix the number of components instead of choosing it per fold")
     args = ap.parse_args()
 
     index = build_index("data")
@@ -73,8 +84,8 @@ def main():
 
     for name, folds in [("P1 speaker folds", speaker_folds(y, spk, config.N_FOLDS, config.SEED)),
                         ("P5 record folds ", record_folds(y, config.N_FOLDS, config.SEED))]:
-        preds, per_fold = run(feats, y, folds, args.components)
-        print(f"{name}: UAR {100 * E.uar(y, preds):.2f} % (folds {100 * np.mean(per_fold):.2f} "
+        preds, per_fold, chosen = run(feats, y, spk, folds, args.components)
+        print(f"{name}: components {chosen}, UAR {100 * E.uar(y, preds):.2f} % (folds {100 * np.mean(per_fold):.2f} "
               f"± {100 * np.std(per_fold):.2f}), sens {100 * E.sensitivity(y, preds):.1f} %, "
               f"spec {100 * E.specificity(y, preds):.1f} %, F1 {100 * E.f1(y, preds):.1f} %")
 
