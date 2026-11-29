@@ -11,11 +11,19 @@ class GMMBaseline:
         self.seed = seed
 
     def fit(self, frames_per_recording: list[np.ndarray], labels: np.ndarray) -> "GMMBaseline":
-        # TODO (Hafta 3): Her sınıfın kayıtlarındaki çerçeveleri birleştir ve
-        #   sklearn.mixture.GaussianMixture(covariance_type='diag') ile ayrı ayrı eğit.
-        raise NotImplementedError
+        from sklearn.mixture import GaussianMixture
+        labels = np.asarray(labels)
+        self.gmms = {}
+        for c in (0, 1):
+            X = np.vstack([f for f, y in zip(frames_per_recording, labels) if y == c])
+            self.gmms[c] = GaussianMixture(self.n_components, covariance_type="diag",
+                                           reg_covar=1e-3, max_iter=200,
+                                           random_state=self.seed).fit(X)
+        return self
 
     def score(self, frames: np.ndarray) -> float:
-        """Log-likelihood ratio of one recording (> 0 means 'pathological' is more likely)."""
-        # TODO: GaussianMixture.score_samples çerçeve başına log-olabilirlik verir.
-        raise NotImplementedError
+        """Log-likelihood ratio of one recording (> 0 means 'pathological' is more likely).
+
+        Averaged over frames, so long and short recordings are on the same scale.
+        """
+        return float(np.mean(self.gmms[1].score_samples(frames) - self.gmms[0].score_samples(frames)))
