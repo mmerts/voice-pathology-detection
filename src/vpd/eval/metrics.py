@@ -7,29 +7,32 @@ import numpy as np
 
 def confusion(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[int, int, int, int]:
     """Return (TP, FN, FP, TN)."""
-    # TODO
-    raise NotImplementedError
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    tp = int(np.sum((y_true == 1) & (y_pred == 1)))
+    fn = int(np.sum((y_true == 1) & (y_pred == 0)))
+    fp = int(np.sum((y_true == 0) & (y_pred == 1)))
+    tn = int(np.sum((y_true == 0) & (y_pred == 0)))
+    return tp, fn, fp, tn
 
 
 def sensitivity(y_true, y_pred) -> float:
     """Recall of the pathological class: TP / (TP + FN)."""
-    # TODO
-    raise NotImplementedError
+    tp, fn, _, _ = confusion(y_true, y_pred)
+    return tp / (tp + fn) if tp + fn else 0.0
 
 
 def specificity(y_true, y_pred) -> float:
     """Recall of the healthy class: TN / (TN + FP)."""
-    # TODO
-    raise NotImplementedError
+    _, _, fp, tn = confusion(y_true, y_pred)
+    return tn / (tn + fp) if tn + fp else 0.0
 
 
 def uar(y_true, y_pred) -> float:
     """Unweighted average recall: mean of sensitivity and specificity (primary metric)."""
-    # TODO
-    raise NotImplementedError
+    return (sensitivity(y_true, y_pred) + specificity(y_true, y_pred)) / 2
 
 
 def f1(y_true, y_pred) -> float:
     """F1 score of the pathological class: 2TP / (2TP + FP + FN)."""
-    # TODO
-    raise NotImplementedError
+    tp, fn, fp, _ = confusion(y_true, y_pred)
+    return 2 * tp / (2 * tp + fp + fn) if tp else 0.0

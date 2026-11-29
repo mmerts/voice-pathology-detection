@@ -9,14 +9,12 @@ from .stft import pre_emphasis, stft, power_spectrum
 
 def hz_to_mel(f):
     """HTK mel scale: m = 2595 * log10(1 + f / 700). Works on scalars and arrays."""
-    # TODO
-    raise NotImplementedError
+    return 2595.0 * np.log10(1.0 + np.asarray(f, dtype=float) / 700.0)
 
 
 def mel_to_hz(m):
     """Inverse of hz_to_mel."""
-    # TODO: hz_to_mel formülünü f için çöz.
-    raise NotImplementedError
+    return 700.0 * (10.0 ** (np.asarray(m, dtype=float) / 2595.0) - 1.0)
 
 
 def mel_filterbank(n_mels: int, n_fft: int, fs: int, fmin: float = 0.0,
@@ -31,10 +29,14 @@ def mel_filterbank(n_mels: int, n_fft: int, fs: int, fmin: float = 0.0,
             w_i(f) = max(0, min((f - e_i) / (e_{i+1} - e_i), (e_{i+2} - f) / (e_{i+2} - e_{i+1})))
         evaluated at every bin frequency f_k (no rounding of edges to bins).
     """
-    # TODO: 1) Bin frekanslarını oluştur.
-    # TODO: 2) Mel ekseninde eşit aralıklı n_mels+2 nokta -> Hz'e çevir.
-    # TODO: 3) Her filtre için yükselen ve inen kenarı hesapla, minimumunu al, 0'ın altını kes.
-    raise NotImplementedError
+    if fmax is None:
+        fmax = fs / 2
+    f = np.linspace(0, fs / 2, n_fft // 2 + 1)
+    e = mel_to_hz(np.linspace(hz_to_mel(fmin), hz_to_mel(fmax), n_mels + 2))
+    lo, mid, hi = e[:-2, None], e[1:-1, None], e[2:, None]      # one row per filter
+    rising = (f - lo) / (mid - lo)
+    falling = (hi - f) / (hi - mid)
+    return np.maximum(0.0, np.minimum(rising, falling))
 
 
 def log_mel_spectrogram(P: np.ndarray, fb: np.ndarray, eps: float = 1e-10) -> np.ndarray:
@@ -42,8 +44,7 @@ def log_mel_spectrogram(P: np.ndarray, fb: np.ndarray, eps: float = 1e-10) -> np
 
     P is a power spectrum of shape (n_frames, n_fft//2 + 1).
     """
-    # TODO
-    raise NotImplementedError
+    return np.log(P @ fb.T + eps)
 
 
 def dct_ii(X: np.ndarray, n_out: int) -> np.ndarray:
@@ -54,8 +55,13 @@ def dct_ii(X: np.ndarray, n_out: int) -> np.ndarray:
         s_0 = sqrt(1/N), s_k = sqrt(2/N) for k >= 1.
     (Equals scipy.fft.dct(X, type=2, norm='ortho')[..., :n_out]; do NOT call scipy here.)
     """
-    # TODO: (n_out, N) boyutlu bir kosinüs matrisi kur, ölçek katsayılarıyla çarp, X ile çarp.
-    raise NotImplementedError
+    N = X.shape[-1]
+    k = np.arange(n_out)[:, None]
+    n = np.arange(N)[None, :]
+    basis = np.cos(np.pi * k * (2 * n + 1) / (2 * N))
+    scale = np.full((n_out, 1), np.sqrt(2.0 / N))
+    scale[0] = np.sqrt(1.0 / N)
+    return X @ (scale * basis).T
 
 
 def mfcc(x: np.ndarray, fs: int, n_mfcc: int = 13, n_mels: int = 40, frame_ms: float = 25.0,
@@ -65,8 +71,9 @@ def mfcc(x: np.ndarray, fs: int, n_mfcc: int = 13, n_mels: int = 40, frame_ms: f
     Pipeline: pre_emphasis(alpha) -> stft -> power_spectrum -> mel_filterbank(n_mels, fmin=0,
     fmax=fs/2) -> log_mel_spectrogram (eps=1e-10) -> dct_ii, keep n_mfcc coefficients.
     """
-    # TODO: Yukarıdaki fonksiyonları sırayla birleştir.
-    raise NotImplementedError
+    P = power_spectrum(stft(pre_emphasis(x, alpha), fs, frame_ms, hop_ms, n_fft), n_fft)
+    fb = mel_filterbank(n_mels, n_fft, fs)
+    return dct_ii(log_mel_spectrogram(P, fb), n_mfcc)
 
 
 def deltas(C: np.ndarray, N: int = 2) -> np.ndarray:
@@ -76,6 +83,7 @@ def deltas(C: np.ndarray, N: int = 2) -> np.ndarray:
         d_t = sum_{n=1..N} n * (c_{t+n} - c_{t-n}) / (2 * sum_{n=1..N} n^2)
     At the edges, missing frames are replaced by repeating the first / last frame.
     """
-    # TODO: 1) C'yi zaman ekseninde başa ve sona N kez ilk/son çerçeveyi tekrarlayarak doldur (np.pad, mode='edge').
-    # TODO: 2) Formülü uygula.
-    raise NotImplementedError
+    T = C.shape[0]
+    Cp = np.pad(C, ((N, N), (0, 0)), mode="edge")
+    num = sum(n * (Cp[N + n:N + n + T] - Cp[N - n:N - n + T]) for n in range(1, N + 1))
+    return num / (2 * sum(n * n for n in range(1, N + 1)))

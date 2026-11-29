@@ -15,20 +15,31 @@ def f0_autocorr(frame: np.ndarray, fs: int, fmin: float = 60.0, fmax: float = 40
        lag k* with the largest rho.
     3. If rho[k*] < voicing_threshold return 0.0, else return fs / k*.
     """
-    # TODO: Adımları sırayla uygula. (Sessiz çerçevede r[0] = 0 olabilir; o durumda 0.0 döndür.)
-    raise NotImplementedError
+    x = np.asarray(frame, dtype=float)
+    N = len(x)
+    r0 = x @ x
+    if r0 <= 0:
+        return 0.0
+    k_lo = int(np.ceil(fs / fmax))
+    k_hi = min(int(np.floor(fs / fmin)), N - 1)
+    if k_lo > k_hi:
+        return 0.0
+    lags = np.arange(k_lo, k_hi + 1)
+    rho = np.array([x[: N - k] @ x[k:] for k in lags]) / r0
+    best = int(np.argmax(rho))
+    return 0.0 if rho[best] < voicing_threshold else fs / lags[best]
 
 
 def jitter_local(periods: np.ndarray) -> float:
     """Local jitter: mean |T_i - T_{i+1}| divided by mean T (dimensionless)."""
-    # TODO
-    raise NotImplementedError
+    T = np.asarray(periods, dtype=float)
+    return float(np.mean(np.abs(np.diff(T))) / np.mean(T))
 
 
 def shimmer_local(amplitudes: np.ndarray) -> float:
     """Local shimmer: mean |A_i - A_{i+1}| divided by mean A (dimensionless)."""
-    # TODO
-    raise NotImplementedError
+    A = np.asarray(amplitudes, dtype=float)
+    return float(np.mean(np.abs(np.diff(A))) / np.mean(A))
 
 
 def glottal_cycles(x: np.ndarray, fs: int, f0: float) -> tuple[np.ndarray, np.ndarray]:
@@ -38,5 +49,16 @@ def glottal_cycles(x: np.ndarray, fs: int, f0: float) -> tuple[np.ndarray, np.nd
     roughly 1/f0 seconds after the previous one. Periods are the differences of
     consecutive peak times; amplitudes are the peak values.
     """
-    # TODO (Hafta 2): Önce ders notundaki yöntemi oku; sonra bir test yazıp bu fonksiyonu doldur.
-    raise NotImplementedError
+    x = np.asarray(x, dtype=float)
+    T0 = int(round(fs / f0))
+    if T0 < 2 or len(x) < 2 * T0:
+        return np.array([]), np.array([])
+    peaks = [int(np.argmax(x[:T0]))]
+    while True:
+        # the next peak is searched in a window around one period after the last one
+        lo, hi = peaks[-1] + int(0.7 * T0), peaks[-1] + int(1.3 * T0) + 1
+        if hi > len(x):
+            break
+        peaks.append(lo + int(np.argmax(x[lo:hi])))
+    peaks = np.array(peaks)
+    return np.diff(peaks) / fs, x[peaks]
