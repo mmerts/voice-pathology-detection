@@ -198,6 +198,117 @@ def main():
                       f"spec {100 * res['spec']:5.1f}")
 
     singing_only(runs, pattern)
+    post_hoc(runs)
+
+
+GROUPS = ("Rekurrensparese", "Hyperfunktionelle Dysphonie", "Laryngitis",
+          "Funktionelle Dysphonie", "Dysphonie")   # single diagnoses with >= 100 recordings
+BANDS = ((0, 30), (30, 45), (45, 60), (60, 120))
+
+
+def diag_group(diagnosis):
+    parts = [d.strip() for d in diagnosis.split(";")]
+    if len(parts) > 1:
+        return "multiple"
+    return parts[0] if parts[0] in GROUPS else "other"
+
+
+def boot_ci(values, clusters, rng, n=2000):
+    """95 % interval of the mean, resampling whole clusters (speakers)."""
+    uniq = np.unique(clusters)
+    pos = {c: np.where(clusters == c)[0] for c in uniq}
+    means = [np.mean(np.concatenate([values[pos[c]] for c in rng.choice(uniq, len(uniq))]))
+             for _ in range(n)]
+    return np.percentile(means, [2.5, 97.5])
+
+
+def post_hoc(runs):
+    """6. Post-hoc analyses, added after seeing results; not part of the main table."""
+    from vpd.data.svd import build_index
+    index = {str(r["session_id"]): r for r in build_index(str(ROOT / "data"))}
+    rng = np.random.default_rng(0)
+    print("\n6. POST HOC (added after seeing results)")
+
+    # 6a. leakage: P5 - P1 score change on exposed vs non-exposed recordings, per class
+    for name, d in runs.items():
+        if "P5_fold" not in d or not name.startswith("fusion_seed"):
+            continue
+        spk, y = d["speaker"], d["y"]
+        folds_of, labels_of = defaultdict(set), defaultdict(set)
+        for s_, f_, y_ in zip(spk, d["P5_fold"], y):
+            folds_of[s_].add(f_)
+            labels_of[s_].add(y_)
+        exposed = np.array([len(folds_of[s_]) > 1 for s_ in spk])
+        mixed = np.array([len(labels_of[s_]) > 1 for s_ in spk])
+        print(f"6a. {name}: P5 − P1 change of the score (probability), mean [95 % speaker bootstrap]")
+        print(f"    exposed healthy recordings whose speaker also has a pathological recording: "
+              f"{(exposed & mixed & (y == 0)).sum()} of {(exposed & (y == 0)).sum()}")
+        for model in ("cnn", "envelope", "source", "full"):
+            k1, k5 = f"P1_{model}_score", f"P5_{model}_score"
+            if k1 not in d or k5 not in d:
+                continue
+            delta = d[k5] - d[k1]
+            parts = []
+            for c, cname in ((1, "path"), (0, "healthy")):
+                for e, ename in ((True, "exposed"), (False, "not exp.")):
+                    k = (y == c) & (exposed == e)
+                    lo, hi = boot_ci(delta[k], spk[k], rng, 500)
+                    parts.append(f"{cname} {ename} {delta[k].mean():+.3f} [{lo:+.3f}, {hi:+.3f}] n={k.sum()}")
+            print(f"    {model:9s} " + " | ".join(parts))
+
+    # 6b-c. sensitivity/specificity by age band (P1), and the Gesangsstimme-only sessions
+    for name, d in runs.items():
+        if not name.startswith("fusion_seed"):
+            continue
+        y, age = d["y"], d["age"]
+        scores = {m: s for (p, m), s in models_of(name, d).items() if p == "P1"}
+        scores["age+sex"] = agesex_scores(d, d["P1_fold"])
+        print(f"6b. {name} P1 by age band: sens / spec (n path / n healthy)")
+        for lo, hi in BANDS:
+            k = (age >= lo) & (age < hi)
+            cells = []
+            for model, s in sorted(scores.items()):
+                r = summary(y[k], s[k], threshold(model))
+                cells.append(f"{model} {100 * r['sens']:4.0f}/{100 * r['spec']:4.0f}")
+            print(f"    {lo:2d}–{hi - 1:3d} ({(y[k] == 1).sum():4d}/{(y[k] == 0).sum():3d}): " + "  ".join(cells))
+        sing = np.array([index[str(i)]["diagnosis"].strip() == "Gesangsstimme" for i in d["ids"]])
+        same_age = (y == 1) & ~sing & (age >= 20) & (age <= 43)
+        cells = []
+        for model, s in sorted(scores.items()):
+            hit = (s >= 0.5) if threshold(model) == 0.5 else (s > 0)
+            cells.append(f"{model} {hit[sing].sum()}/{sing.sum()} vs {100 * hit[same_age].mean():.0f} %")
+        print(f"6c. Gesangsstimme-only called pathological vs sensitivity on other patients aged 20–43 "
+              f"(n={same_age.sum()}): " + "  ".join(cells))
+
+    # 6d-e. P6: diagnosis mix, standardized sensitivity, P1 models on the same recordings
+    for name, d in runs.items():
+        m = re.fullmatch(r"fusion_matched_seed(\d+)", name)
+        if not m or f"fusion_seed{m[1]}" not in runs:
+            continue
+        full = runs[f"fusion_seed{m[1]}"]
+        groups_all = np.array([diag_group(index[str(i)]["diagnosis"]) for i in full["ids"]])
+        groups_p6 = np.array([diag_group(index[str(i)]["diagnosis"]) for i in d["ids"]])
+        pos = {str(i): j for j, i in enumerate(full["ids"])}
+        rows = np.array([pos[str(i)] for i in d["ids"]])
+        names = list(GROUPS) + ["multiple", "other"]
+        w_all = np.array([(groups_all[full["y"] == 1] == g).mean() for g in names])
+        w_p6 = np.array([(groups_p6[d["y"] == 1] == g).mean() for g in names])
+        print(f"6d. {name}: pathological mix all vs P6 (%): " + ", ".join(
+            f"{g} {100 * a:.0f}/{100 * b:.0f}" for g, a, b in zip(names, w_all, w_p6)))
+        for (p, model), s in sorted(models_of(name, d).items()):
+            if p != "P1":
+                continue
+            hit6 = s >= 0.5
+            sens_g = np.array([hit6[(d["y"] == 1) & (groups_p6 == g)].mean()
+                               if ((d["y"] == 1) & (groups_p6 == g)).any() else np.nan for g in names])
+            ok = ~np.isnan(sens_g)
+            std = np.sum(sens_g[ok] * w_all[ok]) / w_all[ok].sum()
+            s1 = full.get(f"P1_{model}_score")
+            same = summary(d["y"], s1[rows], 0.5) if s1 is not None else None
+            own = summary(d["y"], s, 0.5)
+            print(f"    {model:9s} P6 sens {100 * own['sens']:.1f}, reweighted to all-data mix "
+                  f"{100 * std:.1f} | same {len(rows)} recordings: P6-trained UAR {100 * own['uar']:.2f}"
+                  + (f", P1-trained UAR {100 * same['uar']:.2f}" if same else ""))
 
 
 def singing_only(runs, pattern):

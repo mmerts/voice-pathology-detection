@@ -88,6 +88,11 @@ The healthy SVD speakers are much younger than the pathological ones: median age
 separates the classes well on the P1 folds, so a P1 score alone does not show that a model
 detects pathology from the voice. P6 removes this shortcut: on the matched subset the
 age+sex classifier is close to chance, and every model is compared with it on the same folds.
+Matching also changes the patient group: the matched pathological recordings are younger
+(median 32 against 52) and have a different diagnosis mix (more hyperfunctional dysphonia,
+fewer recurrent-nerve paralyses). A drop from P1 to P6 therefore reflects both the removed age
+shortcut and the different patients; `scripts/analyze.py` reweights P6 sensitivity to the
+all-data diagnosis mix to separate the two (post hoc).
 
 Primary metric: unweighted average recall (UAR). Also reported: F1, sensitivity, specificity, and ROC AUC.
 
