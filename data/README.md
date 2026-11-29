@@ -13,13 +13,21 @@ data/
 ## Saarbrücken Voice Database (SVD)
 
 - Zenodo record: https://zenodo.org/records/16874898 (DOI 10.5281/zenodo.16874898), CC BY 4.0.
-- The full release is about 38 GB. Only the normal-pitch /a/ recordings are needed: start with
-  `healthy.zip` and the per-diagnosis archives, and do not download `data.zip` (17.9 GB) until you
-  know whether it is needed.
-- Audio is in `.nsp` format; the Zenodo page links a converter:
-  https://github.com/UMEssen/stimmdatenbank-converter
-- TODO: after downloading, describe here the folder layout, the file-naming scheme, and where
-  speaker ID, sex, age, and diagnosis are stored. `src/vpd/data/svd.py` depends on this.
+- The release is 73 zip archives (38 GB). `scripts/fetch_svd.py` downloads only what is needed,
+  using HTTP range requests, so no archive is downloaded whole:
+  - `data.zip` holds every session (2041 with an /a/ recording) as
+    `data/<session>/vowels/<session>-a_n.nsp`; `a_n` is /a/ at normal pitch (`_l`, `_h`, `_lhl`
+    are low, high and rising-falling pitch). It has no metadata.
+  - `healthy.zip` and each per-diagnosis archive hold an `overview.csv` with the columns
+    `AufnahmeID` (session), `AufnahmeTyp` (`n` healthy, `p` pathological), `AufnahmeDatum`,
+    `Diagnose`, `SprecherID` (speaker), `Geburtsdatum`, `Geschlecht` (`m` / `w`), `Pathologien`.
+- `.nsp` is CSL's IFF format (16-bit mono, 50 kHz); the script converts it to `.wav` itself.
+- Counts from the overview files: 2225 sessions (869 healthy, 1356 pathological) from
+  1853 speakers. 263 sessions are filed under more than one diagnosis; `src/vpd/data/svd.py`
+  merges them. 3 speakers have both a healthy and a pathological session, so folds must be
+  built by speaker, not by session.
+- Some sessions carry a note in `remarks/<session>-remarks.txt`, for example that the normal-pitch
+  /a/ was also labelled as low pitch.
 
 Cite: M. Pützer and W. J. Barry, *Saarbrücken Voice Database* (v2), Zenodo, 2008.
 
