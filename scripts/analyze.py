@@ -117,9 +117,11 @@ def main():
                 by_seed[(subset, p, model)][int(m[3])] = (res, d["y"], s)
 
     print("\n3. By sex (P3); in 'all' the age confound is still present, P6 is the clean one")
+    by_sex = defaultdict(dict)   # (subset, model, sex) -> {seed: UAR}
     for name, d in runs.items():
         if name.startswith("cross"):
             continue
+        m = pattern.fullmatch(name)
         print(name)
         scores = models_of(name, d)
         if "P1_fold" in d:
@@ -129,7 +131,24 @@ def main():
                 continue
             for sex, label in (("m", "men"), ("w", "women")):
                 k = d["sex"] == sex
-                print(row(f"P1 {model} {label}", summary(d["y"][k], s[k], threshold(model))))
+                res = summary(d["y"][k], s[k], threshold(model))
+                print(row(f"P1 {model} {label}", res))
+                if m:
+                    subset = ("P6 matched" if m[2] else {"fusion_sexbal": "sex-bal",
+                              "fusion_sizectrl": "size-ctrl"}.get(m[1], "all"))
+                    by_sex[(subset, model, label)][int(m[3])] = res["uar"]
+    print("  per sex over seeds, and paired differences (noise about ±1.5 UAR points per sex):")
+    for (subset, model, label), seeds in sorted(by_sex.items()):
+        u = 100 * np.array(list(seeds.values()))
+        sd = f" ± {u.std(ddof=1):4.2f}" if len(u) > 1 else " (one seed)"
+        print(f"  {subset:10s} {model:9s} {label:5s} seeds {sorted(seeds)}  UAR {u.mean():5.2f}{sd}")
+    for a, b in (("sex-bal", "size-ctrl"), ("size-ctrl", "all")):
+        for (subset, model, label), A in sorted(by_sex.items()):
+            B = by_sex.get((b, model, label), {}) if subset == a else {}
+            common = sorted(set(A) & set(B))
+            if common:
+                print(f"  {a} − {b} {model:9s} {label:5s} " +
+                      ", ".join(f"{100 * (A[s] - B[s]):+.2f}" for s in common) + f"  (seeds {common})")
 
     print("\n4. Over seeds (mean ± sd of UAR / AUC); expected noise: about ±2 UAR points for P6"
           " (321 per class), ±4 for P2 (57 healthy)")

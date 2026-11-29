@@ -20,7 +20,8 @@ Proposal: [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
 - [x] GMM baseline, CNN + MLP late fusion and ablations (code; full runs in progress)
 - [x] Cross-database test on VOICED (P2)
 - [ ] Full results for P1, P4, P5, P6 over three seeds
-- [ ] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`); sex-balanced training run not done yet
+- [ ] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`) and sex-balanced training
+  (`scripts/run_sexbal.py`, with a size-matched random control); runs in progress
 - [ ] Final paper and presentation
 
 ## Setup
@@ -41,6 +42,8 @@ python scripts/run_baseline.py --seed 0        # GMM baseline, P1 and P5
 python scripts/run_fusion.py --leaky --seed 0  # fusion and ablations, P1, P4 and P5
 python scripts/run_fusion.py --matched --seed 0   # P6 (same for run_baseline.py)
 python scripts/run_cross.py                    # P2: train on SVD at 8 kHz, test on VOICED
+python scripts/run_sexbal.py --mode balanced --seed 0   # P3: sex-balanced training (also --mode random)
+python scripts/fig_logmel.py                   # docs/figures/logmel_pair.png
 python scripts/analyze.py                      # tables, per-sex results (P3), seed statistics
 ```
 

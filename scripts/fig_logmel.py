@@ -5,7 +5,8 @@
 The pair is chosen by a fixed rule, so the picture does not show the age/sex difference of SVD:
 same sex (women), both inside the age/sex-matched subset P6 (seed 0), the pathological one with
 one of the three most frequent SVD diagnoses (a first version without this condition picked a
-"Gesangsstimme" = singing-voice session, which is not a voice disorder), from the 5-year age bin
+"Gesangsstimme" = singing-voice session, a poor illustration of a voice disorder; SVD labels
+15 sessions with only this diagnosis as pathological, and they are kept as labeled), from the 5-year age bin
 with the most such pairs, and within that bin the two recordings closest in age (ties: lowest
 session ids). One pair is an illustration only, not evidence that the classes separate.
 """
