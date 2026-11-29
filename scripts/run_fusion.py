@@ -27,13 +27,14 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from run_baseline import load_16k  # noqa: E402
 from vpd import config  # noqa: E402
-from vpd.data.splits import record_folds, speaker_folds  # noqa: E402
+from vpd.data.splits import age_sex_matched, record_folds, speaker_folds  # noqa: E402
 from vpd.data.svd import build_index  # noqa: E402
 from vpd.eval import metrics as E  # noqa: E402
 from vpd.features.recording import ENVELOPE, SOURCE, handcrafted, log_mel  # noqa: E402
 from vpd.models.fusion import FeatureMLP, FusionNet, SmallCNN  # noqa: E402
 
 N_FRAMES = 100          # 1 s excerpt for the CNN (10 ms hop)
+FEATURE_VERSION = 2     # bump when recording.py changes, so the cache is rebuilt
 
 
 def cached_features(index):
@@ -41,7 +42,7 @@ def cached_features(index):
     ids = np.array([r["session_id"] for r in index])
     if cache.exists():
         z = np.load(cache, allow_pickle=True)
-        if np.array_equal(z["ids"], ids):
+        if np.array_equal(z["ids"], ids) and int(z.get("version", 0)) == FEATURE_VERSION:
             return list(z["mels"]), z["env"], z["src"]
     mels, env, src = [], [], []
     t0 = time.time()
@@ -56,7 +57,7 @@ def cached_features(index):
     cache.parent.mkdir(parents=True, exist_ok=True)
     mel_arr = np.empty(len(mels), dtype=object)
     mel_arr[:] = mels
-    np.savez(cache, ids=ids, mels=mel_arr, env=np.array(env), src=np.array(src))
+    np.savez(cache, ids=ids, version=FEATURE_VERSION, mels=mel_arr, env=np.array(env), src=np.array(src))
     return mels, np.array(env), np.array(src)
 
 
@@ -144,6 +145,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", nargs="+", default=["cnn", "envelope", "source", "full"])
     ap.add_argument("--leaky", action="store_true", help="also run record-level folds (P5)")
+    ap.add_argument("--matched", action="store_true",
+                    help="use the age- and sex-matched subset (P6) instead of all recordings")
     args = ap.parse_args()
     torch.set_num_threads(max(1, torch.get_num_threads()))
 
@@ -152,6 +155,12 @@ def main():
     spk = np.array([r["speaker_id"] for r in index])
     print(f"{len(index)} recordings ({(y == 0).sum()} healthy, {(y == 1).sum()} pathological)")
     mels, env, src = cached_features(index)
+    if args.matched:
+        keep = age_sex_matched(np.array([r["age"] for r in index]),
+                               np.array([r["sex"] for r in index]), y, seed=config.SEED)
+        index = [index[i] for i in keep]
+        mels, env, src, y, spk = [mels[i] for i in keep], env[keep], src[keep], y[keep], spk[keep]
+        print(f"P6 age/sex-matched subset: {len(y)} recordings ({(y == 0).sum()} healthy)")
     feats_of = {"cnn": env[:, :0], "envelope": env, "source": src,
                 "full": np.hstack([env, src])}
 

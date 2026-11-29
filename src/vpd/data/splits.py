@@ -24,3 +24,23 @@ def record_folds(y: np.ndarray, n_splits: int = 5,
     from sklearn.model_selection import StratifiedKFold
     cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
     return [(tr, te) for tr, te in cv.split(np.zeros(len(y)), y)]
+
+
+def age_sex_matched(ages: np.ndarray, sexes: np.ndarray, y: np.ndarray, bin_years: int = 5,
+                    seed: int = 0) -> np.ndarray:
+    """Indices of an age- and sex-matched subset (protocol P6).
+
+    In SVD the healthy speakers are much younger (median 22 against 52 years), so age and sex
+    alone separate the classes. Within every (sex, age bin) cell, the same number of healthy
+    and pathological recordings is drawn at random, so age and sex carry no class information.
+    """
+    rng = np.random.default_rng(seed)
+    keep = []
+    cells = {}
+    for i, key in enumerate(zip(sexes, np.asarray(ages) // bin_years)):
+        cells.setdefault(key, {0: [], 1: []})[int(y[i])].append(i)
+    for cell in cells.values():
+        n = min(len(cell[0]), len(cell[1]))
+        for c in (0, 1):
+            keep.extend(rng.choice(cell[c], n, replace=False))
+    return np.array(sorted(keep), dtype=int)

@@ -1,6 +1,10 @@
 """Source features: F0 by autocorrelation, jitter and shimmer (lecture L8).
 
-NumPy only. Check with:  pytest tests/test_perturbation.py
+NumPy, plus a SciPy Butterworth filter in glottal_cycles. Check with:
+pytest tests/test_perturbation.py
+
+Difference from the proposal: periods are measured on the signal low-passed at 2 * F0,
+because peak picking on the raw waveform gave about three times Praat's local jitter on SVD.
 """
 import numpy as np
 

@@ -17,7 +17,7 @@ from scipy.signal import resample_poly
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from vpd import config  # noqa: E402
-from vpd.data.splits import record_folds, speaker_folds  # noqa: E402
+from vpd.data.splits import age_sex_matched, record_folds, speaker_folds  # noqa: E402
 from vpd.data.svd import build_index  # noqa: E402
 from vpd.eval import metrics as E  # noqa: E402
 from vpd.features.mfcc import deltas, mfcc  # noqa: E402
@@ -73,9 +73,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--components", type=int, default=None,
                     help="fix the number of components instead of choosing it per fold")
+    ap.add_argument("--matched", action="store_true",
+                    help="use the age- and sex-matched subset (P6) instead of all recordings")
     args = ap.parse_args()
 
     index = build_index("data")
+    if args.matched:
+        keep = age_sex_matched(np.array([r["age"] for r in index]), np.array([r["sex"] for r in index]),
+                               np.array([r["label"] for r in index]), seed=config.SEED)
+        index = [index[i] for i in keep]
     y = np.array([r["label"] for r in index])
     spk = np.array([r["speaker_id"] for r in index])
     print(f"{len(index)} recordings ({(y == 0).sum()} healthy, {(y == 1).sum()} pathological), "
