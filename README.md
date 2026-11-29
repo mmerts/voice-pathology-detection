@@ -14,13 +14,13 @@ Proposal: [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
 
 ## Status
 
-- [ ] Front end: `stft.py`, `mfcc.py`, `lpc.py`, `perturbation.py` (all tests in `tests/` pass)
-- [ ] SVD download, `.nsp` → `.wav`, `data/svd.py` index
-- [ ] Speaker-independent folds, metrics
-- [ ] GMM baseline (P1)
-- [ ] CNN, MLP, late fusion, ablations (P1, P4)
-- [ ] Speaker-leakage comparison (P5)
-- [ ] Cross-database test on VOICED (P2), per-sex analysis (P3)
+- [x] Front end: `stft.py`, `mfcc.py`, `lpc.py`, `perturbation.py` (all tests in `tests/` pass)
+- [x] SVD download, `.nsp` → `.wav`, `data/svd.py` and `data/voiced.py` indexes
+- [x] Speaker-independent folds, age/sex-matched subset, metrics (UAR, F1, ROC AUC)
+- [x] GMM baseline, CNN + MLP late fusion and ablations (code; full runs in progress)
+- [x] Cross-database test on VOICED (P2)
+- [ ] Full results for P1, P4, P5, P6 over three seeds
+- [ ] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`); sex-balanced training run not done yet
 - [ ] Final paper and presentation
 
 ## Setup
@@ -31,8 +31,20 @@ pip install -e .
 pytest
 ```
 
-All tests fail with `NotImplementedError` until the corresponding TODOs are filled in. The
-librosa-based tests are skipped when librosa is not installed.
+The librosa-based tests are skipped when librosa is not installed.
+
+## Running the experiments
+
+```bash
+python scripts/fetch_svd.py                    # SVD /a/ recordings and labels (about 263 MB)
+python scripts/run_baseline.py --seed 0        # GMM baseline, P1 and P5
+python scripts/run_fusion.py --leaky --seed 0  # fusion and ablations, P1, P4 and P5
+python scripts/run_fusion.py --matched --seed 0   # P6 (same for run_baseline.py)
+python scripts/run_cross.py                    # P2: train on SVD at 8 kHz, test on VOICED
+python scripts/analyze.py                      # tables, per-sex results (P3), seed statistics
+```
+
+Every run writes its per-recording scores to `runs/*.npz`; `analyze.py` only reads those files.
 
 ## Project layout
 
@@ -48,6 +60,7 @@ src/vpd/
   eval/metrics.py        UAR, sensitivity, specificity, F1
   models/gmm_baseline.py MFCC–GMM baseline                                   (L11)
   models/fusion.py       CNN + MLP late fusion
+scripts/                 data download, experiment runners, analysis
 tests/                   unit tests for every hand-written block
 data/README.md           how to obtain the data
 docs/proposal/           proposal (LaTeX source, figure, PDF)
@@ -62,6 +75,16 @@ docs/proposal/           proposal (LaTeX source, figure, PDF)
 - **P5:** speaker leakage. The baseline and the full fusion model are run twice: once with
   record-level folds that let a speaker appear in both training and test, once with the
   speaker-independent folds of P1. The gap shows how much a careless split inflates the score.
+- **P6:** age and sex confound. P1 is repeated on a subset matched for sex and 5-year age bin
+  (321 healthy, 321 pathological recordings), with three seeds.
+
+### Age confound in SVD
+
+The healthy SVD speakers are much younger than the pathological ones: median age 22
+(IQR 20–31) against 52 (IQR 38–62). A classifier that sees only age and sex therefore
+separates the classes well on the P1 folds, so a P1 score alone does not show that a model
+detects pathology from the voice. P6 removes this shortcut: on the matched subset the
+age+sex classifier is close to chance, and every model is compared with it on the same folds.
 
 Primary metric: unweighted average recall (UAR). Also reported: F1, sensitivity, specificity, and ROC AUC.
 
@@ -74,6 +97,16 @@ assigned by speaker number, UAR, /a/ at neutral pitch. With all pathologies they
 (ResNet), against 77 % and 94 % in the original CNN and ResNet papers (Table 3). On their
 organic-pathology subset the /a/ results are 73.49 % (SVM), 69.71 % (CNN) and 70.87 % (ResNet).
 These are the numbers our P1 results are compared with, on the all-pathologies setting.
+
+## Deviations from the proposal
+
+- Jitter and shimmer: glottal periods are measured on the signal low-passed at 2·F0, because
+  peak picking on the raw waveform gave about three times Praat's local jitter. On 297 SVD
+  recordings the result agrees with Praat (Spearman 0.84 for jitter, 0.85 for shimmer);
+  shimmer is still about 35–50 % higher than Praat's in absolute value.
+- VOICED has 57 healthy and 151 pathological recordings by its `-info.txt` files, not 58/150
+  as in the proposal table.
+- P6 was added after the age confound was found.
 
 ## Data
 

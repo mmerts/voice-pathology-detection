@@ -1,0 +1,146 @@
+"""Results from the saved scores in runs/*.npz, without retraining.
+
+    python scripts/analyze.py
+
+Prints, for every saved run:
+  1. UAR, sensitivity, specificity and ROC AUC of every model (must match the run logs)
+  2. the age+sex reference on the same folds (logistic regression, as in run_cross.py)
+  3. results by sex (P3), for all recordings and for the age/sex-matched subset P6
+  4. mean ± sd over seeds, and paired differences within a seed (folds are shared)
+
+Decision rules: GMM log-likelihood ratio and logistic-regression scores use > 0,
+fusion probabilities use >= 0.5, as in the training scripts.
+"""
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from vpd.eval import metrics as E  # noqa: E402
+
+RUNS = ROOT / "runs"
+
+
+def load(path):
+    with np.load(path, allow_pickle=True) as z:
+        return {k: z[k].copy() for k in z.files}
+
+
+def threshold(model):
+    return 0.5 if model in ("cnn", "envelope", "source", "full") else 0.0
+
+
+def summary(y, score, thr):
+    pred = (score >= thr).astype(int) if thr == 0.5 else (score > thr).astype(int)
+    return dict(n0=int((y == 0).sum()), n1=int((y == 1).sum()), uar=E.uar(y, pred),
+                sens=E.sensitivity(y, pred), spec=E.specificity(y, pred), auc=E.roc_auc(y, score))
+
+
+def row(label, s):
+    return (f"  {label:28s} n {s['n0']:4d}/{s['n1']:4d}  UAR {100 * s['uar']:5.2f}  "
+            f"sens {100 * s['sens']:5.1f}  spec {100 * s['spec']:5.1f}  AUC {100 * s['auc']:5.1f}")
+
+
+def meta(age, sex):
+    w = (sex == "w").astype(float)
+    return np.column_stack([age, w, age * w])
+
+
+def agesex_scores(d, fold):
+    """Out-of-fold scores of the age+sex logistic regression on the given folds."""
+    X, y, score = meta(d["age"], d["sex"]), d["y"], np.zeros(len(d["y"]))
+    for f in np.unique(fold):
+        te = fold == f
+        lr = LogisticRegression(class_weight="balanced", max_iter=1000).fit(X[~te], y[~te])
+        score[te] = lr.decision_function(X[te])
+    return score
+
+
+def models_of(name, d):
+    """{(protocol, model): score} for one saved run."""
+    out = {}
+    for k, v in d.items():
+        if not k.endswith("_score"):
+            continue
+        if name.startswith("cross"):
+            out[("P2", k[:-6].replace("agesex", "age+sex"))] = v
+        elif name.startswith("baseline"):
+            out[(k[:2], "gmm")] = v
+        else:
+            out[(k[:2], k[3:-6])] = v
+    return out
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    runs = {p.stem: load(p) for p in sorted(RUNS.glob("*.npz"))}
+    if not runs:
+        sys.exit("no runs/*.npz yet")
+    pattern = re.compile(r"(baseline|fusion|cross)(_matched)?_seed(\d+)")
+    by_seed = defaultdict(dict)   # (subset, protocol, model) -> {seed: summary}
+
+    # files of the same subset and seed must describe the same recordings and folds
+    for name, d in runs.items():
+        m = pattern.fullmatch(name)
+        if m and m[1] == "baseline" and f"fusion{m[2] or ''}_seed{m[3]}" in runs:
+            f = runs[f"fusion{m[2] or ''}_seed{m[3]}"]
+            assert np.array_equal(d["ids"], f["ids"]), f"{name}: ids differ from fusion"
+            for p in ("P1", "P5"):
+                if f"{p}_fold" in d and f"{p}_fold" in f:
+                    assert np.array_equal(d[f"{p}_fold"], f[f"{p}_fold"]), f"{name}: {p} folds differ"
+
+    print("1-2. Overall results (age+sex reference recomputed on the same folds)")
+    for name, d in runs.items():
+        m = pattern.fullmatch(name)
+        subset = "P6 matched" if m and m[2] else "all"
+        if np.isnan(d["age"]).any():
+            print(f"  warning: {name} has {np.isnan(d['age']).sum()} recordings without age")
+        print(f"{name}  ({subset})")
+        scores = models_of(name, d)
+        if not name.startswith("cross"):
+            for p in ("P1", "P5"):
+                if f"{p}_fold" in d and any(k[0] == p for k in scores):
+                    scores[(p, "age+sex")] = agesex_scores(d, d[f"{p}_fold"])
+        for (p, model), s in sorted(scores.items()):
+            res = summary(d["y"], s, threshold(model))
+            print(row(f"{p} {model}", res))
+            if m:
+                by_seed[(subset, p, model)][int(m[3])] = (res, d["y"], s)
+
+    print("\n3. By sex (P3); in 'all' the age confound is still present, P6 is the clean one")
+    for name, d in runs.items():
+        if name.startswith("cross"):
+            continue
+        print(name)
+        for (p, model), s in sorted(models_of(name, d).items()):
+            if p != "P1":
+                continue
+            for sex, label in (("m", "men"), ("w", "women")):
+                k = d["sex"] == sex
+                print(row(f"P1 {model} {label}", summary(d["y"][k], s[k], threshold(model))))
+
+    print("\n4. Over seeds (mean ± sd of UAR / AUC); expected noise: about ±2 UAR points for P6"
+          " (321 per class), ±4 for P2 (57 healthy)")
+    for (subset, p, model), seeds in sorted(by_seed.items()):
+        u = np.array([r[0]["uar"] for r in seeds.values()])
+        a = np.array([r[0]["auc"] for r in seeds.values()])
+        print(f"  {subset:10s} {p} {model:9s} seeds {sorted(seeds)}  UAR {100 * u.mean():5.2f} ± "
+              f"{100 * u.std():4.2f}  AUC {100 * a.mean():5.1f} ± {100 * a.std():3.1f}")
+    print("  paired UAR differences within a seed:")
+    for subset in ("all", "P6 matched"):
+        for a, b in (("full", "cnn"), ("full", "gmm"), ("full", "age+sex"), ("gmm", "age+sex")):
+            A, B = by_seed.get((subset, "P1", a), {}), by_seed.get((subset, "P1", b), {})
+            common = sorted(set(A) & set(B))
+            if common:
+                diff = [100 * (A[s][0]["uar"] - B[s][0]["uar"]) for s in common]
+                print(f"  {subset:10s} P1 {a} − {b}: " + ", ".join(f"{x:+.2f}" for x in diff)
+                      + f"  (seeds {common})")
+
+
+if __name__ == "__main__":
+    main()
