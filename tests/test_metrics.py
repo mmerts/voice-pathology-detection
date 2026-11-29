@@ -1,5 +1,5 @@
 import numpy as np
-from sklearn.metrics import balanced_accuracy_score, f1_score
+from sklearn.metrics import balanced_accuracy_score, f1_score, roc_auc_score
 
 from vpd.eval import metrics as E
 
@@ -18,3 +18,10 @@ def test_metrics_match_sklearn():
     y, p = rng.integers(0, 2, 300), rng.integers(0, 2, 300)
     np.testing.assert_allclose(E.uar(y, p), balanced_accuracy_score(y, p))
     np.testing.assert_allclose(E.f1(y, p), f1_score(y, p))
+
+
+def test_roc_auc_matches_sklearn():
+    rng = np.random.default_rng(1)
+    y = rng.integers(0, 2, 300)
+    s = np.round(rng.normal(size=300) + y, 1)      # rounding creates ties
+    np.testing.assert_allclose(E.roc_auc(y, s), roc_auc_score(y, s))

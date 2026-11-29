@@ -36,3 +36,15 @@ def f1(y_true, y_pred) -> float:
     """F1 score of the pathological class: 2TP / (2TP + FP + FN)."""
     tp, fn, fp, _ = confusion(y_true, y_pred)
     return 2 * tp / (2 * tp + fp + fn) if tp else 0.0
+
+
+def roc_auc(y_true, score) -> float:
+    """Area under the ROC curve: probability that a random pathological recording scores higher
+    than a random healthy one (Mann-Whitney statistic, ties count one half)."""
+    y_true, score = np.asarray(y_true), np.asarray(score, dtype=float)
+    pos, neg = score[y_true == 1], score[y_true == 0]
+    if len(pos) == 0 or len(neg) == 0:
+        return float("nan")
+    greater = (pos[:, None] > neg[None, :]).sum()
+    ties = (pos[:, None] == neg[None, :]).sum()
+    return float((greater + 0.5 * ties) / (len(pos) * len(neg)))

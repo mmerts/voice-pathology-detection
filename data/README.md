@@ -34,7 +34,8 @@ Cite: M. Pützer and W. J. Barry, *Saarbrücken Voice Database* (v2), Zenodo, 20
 ## VOICED
 
 - PhysioNet: https://physionet.org/content/voiced/1.0.0/ (Open Data Commons Attribution License v1.0).
-- 208 recordings (150 pathological, 58 healthy), 5 s sustained /a/, 8 kHz.
+- 208 recordings (151 pathological, 57 healthy, counted from the `Diagnosis` field of the
+  `-info.txt` files; the proposal table said 58/150), 5 s sustained /a/, 8 kHz.
 - Used only as an external test set (protocol P2).
 
 Cite: U. Cesari *et al.*, "A new database of healthy and pathological voices,"

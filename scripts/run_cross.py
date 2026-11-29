@@ -83,25 +83,31 @@ def main():
     # reference: age and sex only
     from sklearn.linear_model import LogisticRegression
     meta = lambda R: np.array([[r["age"], r["sex"] == "w", r["age"] * (r["sex"] == "w")] for r in R], float)  # noqa: E731
-    pred = LogisticRegression(class_weight="balanced", max_iter=1000).fit(meta(S), y[tr]).predict(meta(V))
-    print(f"P2 age+sex  UAR {100 * E.uar(yv, pred):.2f} %")
+    lr = LogisticRegression(class_weight="balanced", max_iter=1000).fit(meta(S), y[tr])
+    pred, score = lr.predict(meta(V)), lr.decision_function(meta(V))
+    out = {"ids": np.array([r["record"] for r in V]), "y": yv,
+           "sex": np.array([r["sex"] for r in V]), "age": np.array([r["age"] for r in V], float),
+           "agesex_score": score}
+    print(f"P2 age+sex  UAR {100 * E.uar(yv, pred):.2f} %  AUC {100 * E.roc_auc(yv, score):.1f} %")
 
     # baseline GMM
     mu = np.vstack(fs_).mean(0)
     sd = np.vstack(fs_).std(0) + 1e-8
     g = GMMBaseline(args.components, args.seed).fit([(f - mu) / sd for f in fs_], y[tr])
-    pred = np.array([g.score((f - mu) / sd) > 0 for f in fv], dtype=int)
+    score = np.array([g.score((f - mu) / sd) for f in fv])
+    pred, out["gmm_score"] = (score > 0).astype(int), score
     print(f"P2 GMM      UAR {100 * E.uar(yv, pred):.2f} %  sens {100 * E.sensitivity(yv, pred):.1f} "
-          f"spec {100 * E.specificity(yv, pred):.1f}")
+          f"spec {100 * E.specificity(yv, pred):.1f}  AUC {100 * E.roc_auc(yv, score):.1f} %")
 
     mels = ms + mv
     env, src = np.vstack([es, ev]), np.vstack([ss, sv])
     feats_of = {"cnn": env[:, :0], "envelope": env, "source": src, "full": np.hstack([env, src])}
     for v, F in feats_of.items():
         prob = train_one(v, mels, F, y, spk, tr, te, seed=args.seed * 100)
-        pred = (prob >= 0.5).astype(int)
+        pred, out[f"{v}_score"] = (prob >= 0.5).astype(int), prob
         print(f"P2 {v:9s} UAR {100 * E.uar(yv, pred):.2f} %  sens {100 * E.sensitivity(yv, pred):.1f} "
-              f"spec {100 * E.specificity(yv, pred):.1f}", flush=True)
+              f"spec {100 * E.specificity(yv, pred):.1f}  AUC {100 * E.roc_auc(yv, prob):.1f} %", flush=True)
+        np.savez(ROOT / "runs" / f"cross_seed{args.seed}.npz", **out)
 
 
 if __name__ == "__main__":

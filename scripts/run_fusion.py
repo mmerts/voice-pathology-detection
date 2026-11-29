@@ -25,7 +25,7 @@ from torch import nn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_baseline import load_16k  # noqa: E402
+from run_baseline import load_16k, save_meta, score_path  # noqa: E402
 from vpd import config  # noqa: E402
 from vpd.data.splits import age_sex_matched, record_folds, speaker_folds  # noqa: E402
 from vpd.data.svd import build_index  # noqa: E402
@@ -131,13 +131,13 @@ def train_one(variant, mels, feats, y, spk, tr, te, seed, epochs=60, patience=10
 
 
 def evaluate(variant, mels, feats, y, spk, folds, seed):
-    prob = np.zeros(len(y))
+    prob, fold_of = np.zeros(len(y)), np.zeros(len(y), dtype=int)
     per_fold = []
     for k, (tr, te) in enumerate(folds):
         prob[te] = train_one(variant, mels, feats, y, spk, tr, te, seed=seed * 100 + k)
+        fold_of[te] = k
         per_fold.append(E.uar(y[te], (prob[te] >= 0.5).astype(int)))
-    pred = (prob >= 0.5).astype(int)
-    return pred, per_fold
+    return prob, fold_of, per_fold
 
 
 def main():
@@ -166,16 +166,21 @@ def main():
     feats_of = {"cnn": env[:, :0], "envelope": env, "source": src,
                 "full": np.hstack([env, src])}
 
+    out = save_meta(index)
     protocols = [("P1", speaker_folds(y, spk, config.N_FOLDS, args.seed))]
     if args.leaky:
         protocols.append(("P5", record_folds(y, config.N_FOLDS, args.seed)))
     for pname, folds in protocols:
         for v in args.variants:
             t0 = time.time()
-            pred, per_fold = evaluate(v, mels, feats_of[v], y, spk, folds, args.seed)
+            prob, fold_of, per_fold = evaluate(v, mels, feats_of[v], y, spk, folds, args.seed)
+            pred = (prob >= 0.5).astype(int)
+            out[f"{pname}_{v}_score"], out[f"{pname}_fold"] = prob, fold_of
+            np.savez(score_path("fusion", args), **out)
             print(f"{pname} {v:9s} UAR {100 * E.uar(y, pred):.2f} % "
                   f"(folds {100 * np.mean(per_fold):.2f} ± {100 * np.std(per_fold):.2f}), "
-                  f"sens {100 * E.sensitivity(y, pred):.1f} %, spec {100 * E.specificity(y, pred):.1f} %"
+                  f"sens {100 * E.sensitivity(y, pred):.1f} %, spec {100 * E.specificity(y, pred):.1f} %, "
+                  f"AUC {100 * E.roc_auc(y, prob):.1f} %"
                   f"  [{time.time() - t0:.0f} s]", flush=True)
 
 

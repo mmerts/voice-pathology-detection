@@ -40,11 +40,26 @@ def features(path: str) -> np.ndarray:
 COMPONENTS = (4, 8, 16, 32)
 
 
+def save_meta(index):
+    """Per-recording columns stored next to the scores, for later analyses (P3, AUC)."""
+    return {"ids": np.array([r["session_id"] for r in index]),
+            "y": np.array([r["label"] for r in index]),
+            "speaker": np.array([r["speaker_id"] for r in index]),
+            "sex": np.array([r["sex"] for r in index]),
+            "age": np.array([r["age"] for r in index], dtype=float)}
+
+
+def score_path(model, args):
+    d = Path(__file__).resolve().parents[1] / "runs"
+    d.mkdir(exist_ok=True)
+    return d / f"{model}{'_matched' if args.matched else ''}_seed{args.seed}.npz"
+
+
 def fit_predict(feats, y, tr, te, k):
     mu = np.vstack([feats[i] for i in tr]).mean(0)
     sd = np.vstack([feats[i] for i in tr]).std(0) + 1e-8
     m = GMMBaseline(k).fit([(feats[i] - mu) / sd for i in tr], y[tr])
-    return np.array([m.score((feats[i] - mu) / sd) > 0 for i in te], dtype=int)
+    return np.array([m.score((feats[i] - mu) / sd) for i in te])   # LLR; decision is LLR > 0
 
 
 def choose_components(feats, y, spk, tr):
@@ -52,20 +67,20 @@ def choose_components(feats, y, spk, tr):
     def inner_uar(k):
         pred = np.zeros(len(tr), dtype=int)
         for itr, ite in inner:
-            pred[ite] = fit_predict(feats, y, tr[itr], tr[ite], k)
+            pred[ite] = fit_predict(feats, y, tr[itr], tr[ite], k) > 0
         return E.uar(y[tr], pred)
     return max(COMPONENTS, key=inner_uar)
 
 
 def run(feats, y, spk, folds, fixed_k=None):
-    preds = np.zeros(len(y), dtype=int)
+    scores, fold_of = np.zeros(len(y)), np.zeros(len(y), dtype=int)
     per_fold, chosen = [], []
-    for tr, te in folds:
+    for f, (tr, te) in enumerate(folds):
         k = fixed_k or choose_components(feats, y, spk, tr)
         chosen.append(k)
-        preds[te] = fit_predict(feats, y, tr, te, k)
-        per_fold.append(E.uar(y[te], preds[te]))
-    return preds, per_fold, chosen
+        scores[te], fold_of[te] = fit_predict(feats, y, tr, te, k), f
+        per_fold.append(E.uar(y[te], (scores[te] > 0).astype(int)))
+    return scores, fold_of, per_fold, chosen
 
 
 def main():
@@ -90,12 +105,17 @@ def main():
           f"{len(set(spk))} speakers")
     feats = [features(r["path"]) for r in index]
 
-    for name, folds in [("P1 speaker folds", speaker_folds(y, spk, config.N_FOLDS, args.seed)),
-                        ("P5 record folds ", record_folds(y, config.N_FOLDS, args.seed))]:
-        preds, per_fold, chosen = run(feats, y, spk, folds, args.components)
+    out = save_meta(index)
+    for name, folds in [("P1", speaker_folds(y, spk, config.N_FOLDS, args.seed)),
+                        ("P5", record_folds(y, config.N_FOLDS, args.seed))]:
+        scores, fold_of, per_fold, chosen = run(feats, y, spk, folds, args.components)
+        preds = (scores > 0).astype(int)
+        out[f"{name}_score"], out[f"{name}_fold"] = scores, fold_of
         print(f"{name}: components {chosen}, UAR {100 * E.uar(y, preds):.2f} % (folds {100 * np.mean(per_fold):.2f} "
               f"± {100 * np.std(per_fold):.2f}), sens {100 * E.sensitivity(y, preds):.1f} %, "
-              f"spec {100 * E.specificity(y, preds):.1f} %, F1 {100 * E.f1(y, preds):.1f} %")
+              f"spec {100 * E.specificity(y, preds):.1f} %, F1 {100 * E.f1(y, preds):.1f} %, "
+              f"AUC {100 * E.roc_auc(y, scores):.1f} %", flush=True)
+        np.savez(score_path("baseline", args), **out)
 
 
 if __name__ == "__main__":
