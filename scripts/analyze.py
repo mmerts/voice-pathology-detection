@@ -199,6 +199,27 @@ def main():
 
     singing_only(runs, pattern)
     post_hoc(runs)
+    level_norm(runs)
+
+
+def level_norm(runs):
+    """7. P2 with level normalization minus P2 without, paired on the same VOICED recordings (post hoc)."""
+    seeds = sorted(int(n[len("crossnorm_seed"):]) for n in runs if n.startswith("crossnorm_seed"))
+    if not seeds:
+        return
+    print("\n7. POST HOC: P2 level-normalized minus unnormalized, per seed (AUC / UAR points)")
+    for s in seeds:
+        a, b = runs[f"crossnorm_seed{s}"], runs.get(f"cross_seed{s}")
+        if b is None:
+            continue
+        assert np.array_equal(a["ids"], b["ids"])
+        cells = []
+        for k in sorted(a):
+            if k.endswith("_score") and k in b:
+                m = k[:-6]
+                ra, rb = summary(a["y"], a[k], threshold(m)), summary(b["y"], b[k], threshold(m))
+                cells.append(f"{m} {100 * (ra['auc'] - rb['auc']):+.1f}/{100 * (ra['uar'] - rb['uar']):+.1f}")
+        print(f"  seed {s}: " + "  ".join(cells))
 
 
 GROUPS = ("Rekurrensparese", "Hyperfunktionelle Dysphonie", "Laryngitis",
