@@ -17,10 +17,9 @@ Proposal: [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
 - [x] Front end: `stft.py`, `mfcc.py`, `lpc.py`, `perturbation.py` (all tests in `tests/` pass)
 - [x] SVD download, `.nsp` → `.wav`, `data/svd.py` and `data/voiced.py` indexes
 - [x] Speaker-independent folds, age/sex-matched subset, metrics (UAR, F1, ROC AUC)
-- [x] GMM baseline, CNN + MLP late fusion and ablations (code; full runs in progress)
+- [x] GMM baseline, CNN + MLP late fusion and ablations
 - [x] Cross-database test on VOICED (P2)
 - [x] Results for P1, P2, P4, P5, P6 over three seeds: [`docs/results.md`](docs/results.md)
-
 - [x] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`) and sex-balanced training
   (`scripts/run_sexbal.py`, with a size-matched random control)
 - [ ] Final paper and presentation
