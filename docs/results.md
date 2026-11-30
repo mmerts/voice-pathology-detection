@@ -28,22 +28,36 @@ the seed sd understates it); on P2 about ±4 (57 healthy VOICED recordings).
 - P1: the audio models reach about 70 % UAR, the level of Huckvale & Buciuleac, but a model
   that sees only age and sex reaches 80.7 %. Estevez et al. (arXiv:2504.08997) report the same
   for SVD phrases.
-- P6: with age and sex matched, every audio model falls to 58–59 % UAR (AUC about 62) while
-  age+sex alone falls to 45 %. The audio models stay above chance, but about 11 points of the
-  P1 score do not survive matching. On the same matched recordings the models trained on all
-  of P1 score 57.6–61.4 % (post hoc, Sec. 6e of the analysis), so the drop comes from which
-  recordings are scored, not from the smaller training set. The matched patients are younger
-  (median 32 against 52) and have a different diagnosis mix; reweighting to the all-data mix
-  changes sensitivity by at most two points.
-- P4 ablations: no variant is reliably better than another. Full − CNN: +0.9, +0.4, 0.0 on
-  P1 and +2.7, +0.6, 0.0 on P6. Fusion − GMM on P6: +1.1, +0.8, +1.1 (within noise).
-- P5: record-level folds change UAR by −1.9 to +1.9 points, with no consistent direction, so
-  speaker leakage does not measurably inflate the score here (23.7 % of recordings have their
-  speaker in another P5 fold).
-- P2: on VOICED every audio model scores 53–61 % UAR, below age+sex alone (67.6 %). Level
-  normalization to −20 dB RMS (post hoc) changes AUC by −5.6 to +5.4 points with no consistent
-  direction; the VOICED log-mel level stays 0.87 SVD sd above SVD after normalization, so the
-  offset is not a gain difference.
+- Proposed vs baseline (Sec. 8 of the analysis, speaker-bootstrap 95 % interval): full fusion −
+  GMM is +1.7 [−0.3, +3.9] on P1 and +1.5 [−1.0, +3.6] on P5 (seed 0; seeds 1–2 of the GMM are
+  running), and +1.1, +0.8, +1.1 on P6 with intervals of about ±4.5. The fusion model is not
+  measurably better than the baseline. The GMM chose the smallest component count (4) in
+  every P1 fold, the lower edge of the grid {4, 8, 16, 32}.
+- P6: with age and sex matched, every audio model falls to 58–59 % UAR (AUC about 62), about
+  8–9 points above chance; about 11 points of the P1 score do not survive matching. The
+  age+sex row falls below chance (45 %, AUC 43) because matching within age bins removes its
+  signal and cross-validation then inverts the small remaining imbalance; it is not the
+  margin to compare against. On the same matched recordings the models trained on all of P1
+  score 57.6–61.4 % (post hoc, Sec. 6e), so the drop comes from which recordings are scored,
+  not from the smaller training set. The matched patients are younger (median 32 against 52)
+  and have a different diagnosis mix; reweighting to the all-data mix changes sensitivity by
+  at most 2.3 points, so the mix does not explain the drop, but their younger age may.
+- P4 ablations: on P1 the source-only MLP is 2–3 points below the CNN and the full model in
+  all three seeds; CNN, envelope and full do not differ reliably (full − CNN: +0.9, +0.4, 0.0).
+  On P6 no variant differs from another beyond noise (full − CNN: +2.7, +0.6, 0.0). The
+  handcrafted branch adds nothing measurable to the CNN.
+- P5: record-level folds change UAR by −1.9 to +1.9 points; only the CNN rises in all three
+  seeds (+0.5, +0.6, +1.9). The age+sex row (+0.6, +0.4, −0.4) shows the size of pure fold
+  noise. 23.7 % of recordings (seed 0) have their speaker in another P5 fold, and their extra
+  score change is within ±0.02 in probability for every model and seed except envelope in
+  seed 0 (post hoc, Sec. 6a). Speaker leakage does not measurably inflate the score here.
+- P2: on VOICED every audio model scores 53–61 % UAR, below age+sex alone (67.6 %). The GMM
+  row used 16 components, against the rule in `run_cross.py` (most frequent P1 choice, which
+  is 4); the 4-component rerun is in progress and will replace it, with the 16-component
+  value kept beside it. Level normalization to −20 dB RMS (post hoc): envelope AUC rises in
+  all three seeds (+1.8, +4.7, +5.4), the other models change in both directions. The
+  absolute log-mel offset between VOICED and SVD falls from 0.72 to 0.52 log units but does
+  not disappear, so most of it is not a gain difference.
 - P3: per sex (P1), full fusion scores 71.2 ± 1.6 (men) and 69.4 ± 0.2 (women). Sex-balanced
-  training against a size-matched random subset: full −1.2 (men) and −0.0 (women) on average,
-  CNN −3.0 for women in all three seeds. Balancing does not help.
+  training against a size-matched random subset changes full fusion by −1.2 (men) and 0.0
+  (women) on average; the other cells move in both directions. Balancing does not help.

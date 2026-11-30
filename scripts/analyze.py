@@ -200,6 +200,34 @@ def main():
     singing_only(runs, pattern)
     post_hoc(runs)
     level_norm(runs)
+    fusion_vs_gmm(runs)
+
+
+def fusion_vs_gmm(runs, n_boot=1000):
+    """8. Proposed (full fusion) minus baseline (GMM) UAR, same recordings and folds, with a
+    95 % interval from resampling speakers."""
+    print("\n8. Full fusion − GMM baseline, UAR points [95 % speaker bootstrap]")
+    rng = np.random.default_rng(0)
+    for name, b in runs.items():
+        m = re.fullmatch(r"baseline(_matched)?_seed(\d+)", name)
+        f = runs.get(f"fusion{m[1] or ''}_seed{m[2]}") if m else None
+        if f is None:
+            continue
+        for p in ("P1", "P5"):
+            kf, kb = f"{p}_full_score", f"{p}_score"
+            if kf not in f or kb not in b:
+                continue
+            y, spk = b["y"], b["speaker"]
+            pf, pb = (f[kf] >= 0.5).astype(int), (b[kb] > 0).astype(int)
+            uniq = np.unique(spk)
+            pos = {s: np.where(spk == s)[0] for s in uniq}
+            diffs = []
+            for _ in range(n_boot):
+                idx = np.concatenate([pos[s] for s in rng.choice(uniq, len(uniq))])
+                diffs.append(E.uar(y[idx], pf[idx]) - E.uar(y[idx], pb[idx]))
+            d = E.uar(y, pf) - E.uar(y, pb)
+            lo, hi = np.percentile(diffs, [2.5, 97.5])
+            print(f"  {name:24s} {p}: {100 * d:+.2f} [{100 * lo:+.2f}, {100 * hi:+.2f}]")
 
 
 def level_norm(runs):

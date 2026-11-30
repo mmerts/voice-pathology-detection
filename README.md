@@ -19,9 +19,10 @@ Proposal: [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
 - [x] Speaker-independent folds, age/sex-matched subset, metrics (UAR, F1, ROC AUC)
 - [x] GMM baseline, CNN + MLP late fusion and ablations (code; full runs in progress)
 - [x] Cross-database test on VOICED (P2)
-- [ ] Full results for P1, P4, P5, P6 over three seeds
-- [ ] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`) and sex-balanced training
-  (`scripts/run_sexbal.py`, with a size-matched random control); runs in progress
+- [x] Results for P1, P2, P4, P5, P6 over three seeds: [`docs/results.md`](docs/results.md)
+  (GMM baseline seeds 1–2 on P1/P5 and the 4-component P2 GMM still running)
+- [x] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`) and sex-balanced training
+  (`scripts/run_sexbal.py`, with a size-matched random control)
 - [ ] Final paper and presentation
 
 ## Setup
