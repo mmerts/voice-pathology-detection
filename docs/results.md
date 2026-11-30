@@ -9,13 +9,13 @@ age+sex logistic regression use score > 0, the neural models probability ≥ 0.5
 
 | Protocol | age+sex only | GMM baseline | CNN | envelope MLP | source MLP | full fusion |
 |---|---|---|---|---|---|---|
-| P1 all SVD, speaker folds (UAR) | 80.7 ± 0.5 | 69.4 (1 seed) | 70.0 ± 0.4 | 69.3 ± 0.4 | 67.8 ± 0.2 | 70.4 ± 0.8 |
-| P1 (AUC) | 87.6 | 76.2 | 77.4 | 75.7 | 73.7 | 77.6 |
-| P5 record folds (UAR) | 80.9 ± 0.1 | 69.7 (1 seed) | 71.0 ± 0.4 | 68.3 ± 1.3 | 68.0 ± 0.1 | 71.0 ± 0.4 |
+| P1 all SVD, speaker folds (UAR) | 80.7 ± 0.5 | 68.8 ± 0.6 | 70.0 ± 0.4 | 69.3 ± 0.4 | 67.8 ± 0.2 | 70.4 ± 0.8 |
+| P1 (AUC) | 87.6 | 75.5 | 77.4 | 75.7 | 73.7 | 77.6 |
+| P5 record folds (UAR) | 80.9 ± 0.1 | 69.6 ± 0.4 | 71.0 ± 0.4 | 68.3 ± 1.3 | 68.0 ± 0.1 | 71.0 ± 0.4 |
 | P6 age/sex-matched, 321 + 321 (UAR) | 45.2 ± 2.0 | 58.0 ± 1.1 | 57.9 ± 0.3 | 58.8 ± 2.0 | 58.9 ± 1.2 | 59.0 ± 1.1 |
 | P6 (AUC) | 42.9 | 62.2 | 61.8 | 61.9 | 62.5 | 62.5 |
-| P2 SVD → VOICED, 8 kHz (UAR) | 67.6 | 58.7 ± 2.5 | 60.5 ± 3.0 | 52.7 ± 2.1 | 55.0 ± 1.8 | 55.9 ± 4.1 |
-| P2 (AUC) | 71.1 | 65.7 | 64.8 | 59.1 | 60.7 | 63.3 |
+| P2 SVD → VOICED, 8 kHz (UAR) | 67.6 | 59.7 ± 0.8 | 60.5 ± 3.0 | 52.7 ± 2.1 | 55.0 ± 1.8 | 55.9 ± 4.1 |
+| P2 (AUC) | 71.1 | 61.7 | 64.8 | 59.1 | 60.7 | 63.3 |
 
 Reference (Huckvale & Buciuleac 2021, /a/ neutral, all pathologies, their data): SVM 67.93,
 CNN 67.81, ResNet 69.27.
@@ -29,9 +29,10 @@ the seed sd understates it); on P2 about ±4 (57 healthy VOICED recordings).
   that sees only age and sex reaches 80.7 %. Estevez et al. (arXiv:2504.08997) report the same
   for SVD phrases.
 - Proposed vs baseline (Sec. 8 of the analysis, speaker-bootstrap 95 % interval): full fusion −
-  GMM is +1.7 [−0.3, +3.9] on P1 and +1.5 [−1.0, +3.6] on P5 (seed 0; seeds 1–2 of the GMM are
-  running), and +1.1, +0.8, +1.1 on P6 with intervals of about ±4.5. The fusion model is not
-  measurably better than the baseline. The GMM chose the smallest component count (4) in
+  GMM on P1 is +1.7 [−0.3, +3.9], +2.3 [+0.1, +4.5] and +0.8 [−1.4, +2.9] for seeds 0–2; on P6
+  +1.1, +0.8, +1.1 with intervals of about ±4.5; on P2 the fusion model is 3.8 points below
+  the GMM in UAR and 1.6 above it in AUC. The fusion model is at most about 1–2 points better
+  than the baseline on SVD and not better across databases. The GMM chose the smallest component count (4) in
   every P1 fold, the lower edge of the grid {4, 8, 16, 32}.
 - P6: with age and sex matched, every audio model falls to 58–59 % UAR (AUC about 62), about
   8–9 points above chance; about 11 points of the P1 score do not survive matching. The
@@ -52,9 +53,12 @@ the seed sd understates it); on P2 about ±4 (57 healthy VOICED recordings).
   score change is within ±0.02 in probability for every model and seed except envelope in
   seed 0 (post hoc, Sec. 6a). Speaker leakage does not measurably inflate the score here.
 - P2: on VOICED every audio model scores 53–61 % UAR, below age+sex alone (67.6 %). The GMM
-  row used 16 components, against the rule in `run_cross.py` (most frequent P1 choice, which
-  is 4); the 4-component rerun is in progress and will replace it, with the 16-component
-  value kept beside it. Level normalization to −20 dB RMS (post hoc): envelope AUC rises in
+  row now uses 4 components, the rule in `run_cross.py` (most frequent P1 choice); a first
+  run used 16 by mistake and gave UAR 58.7 ± 2.5, AUC 65.7 ± 2.6 (level-normalized: 4
+  components 58.5 / 63.0, 16 components 56.4 / 64.0). Rerunning P2 with a different CPU thread
+  count changed the CNN-based scores slightly (full AUC by up to 2.8 points in one seed), so
+  P2 neural rows are reproducible only with the same thread setting; the table keeps the
+  first run. Level normalization to −20 dB RMS (post hoc): envelope AUC rises in
   all three seeds (+1.8, +4.7, +5.4), the other models change in both directions. The
   absolute log-mel offset between VOICED and SVD falls from 0.72 to 0.52 log units but does
   not disappear, so most of it is not a gain difference.
