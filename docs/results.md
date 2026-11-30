@@ -1,6 +1,6 @@
 # Results (30 Nov 2026)
 
-All numbers come from `python scripts/analyze.py` (full output: `runs/analysis.txt`, not in git).
+All numbers come from `python scripts/analyze.py` (full output: `docs/analysis.txt`, a copy of `runs/analysis.txt`).
 UAR and ROC AUC in %, mean ± sample sd over three seeds unless marked "1 seed". The seed changes
 the folds, the model initialization and, for P6, the matched subset. Thresholds: GMM and the
 age+sex logistic regression use score > 0, the neural models probability ≥ 0.5.

@@ -1,0 +1,695 @@
+1-2. Overall results (age+sex reference recomputed on the same folds)
+baseline_matched_seed0  (P6 matched)
+  P1 age+sex                   n  321/ 321  UAR 45.17  sens  49.5  spec  40.8  F1  47.5  AUC  41.3
+  P1 gmm                       n  321/ 321  UAR 59.19  sens  55.5  spec  62.9  F1  57.6  AUC  64.7
+  P5 age+sex                   n  321/ 321  UAR 45.33  sens  37.7  spec  53.0  F1  40.8  AUC  42.8
+  P5 gmm                       n  321/ 321  UAR 58.41  sens  55.8  spec  61.1  F1  57.3  AUC  62.1
+baseline_matched_seed1  (P6 matched)
+  P1 age+sex                   n  321/ 321  UAR 47.20  sens  39.6  spec  54.8  F1  42.8  AUC  45.9
+  P1 gmm                       n  321/ 321  UAR 57.63  sens  59.5  spec  55.8  F1  58.4  AUC  62.5
+  P5 age+sex                   n  321/ 321  UAR 43.46  sens  47.0  spec  39.9  F1  45.4  AUC  43.9
+  P5 gmm                       n  321/ 321  UAR 56.70  sens  53.9  spec  59.5  F1  55.4  AUC  59.6
+baseline_matched_seed2  (P6 matched)
+  P1 age+sex                   n  321/ 321  UAR 43.15  sens  40.8  spec  45.5  F1  41.8  AUC  41.5
+  P1 gmm                       n  321/ 321  UAR 57.17  sens  55.5  spec  58.9  F1  56.4  AUC  59.4
+  P5 age+sex                   n  321/ 321  UAR 44.55  sens  39.9  spec  49.2  F1  41.8  AUC  42.6
+  P5 gmm                       n  321/ 321  UAR 58.57  sens  60.1  spec  57.0  F1  59.2  AUC  61.5
+baseline_seed0  (all)
+  P1 age+sex                   n  687/1354  UAR 80.43  sens  76.7  spec  84.1  F1  83.1  AUC  87.6
+  P1 gmm                       n  687/1354  UAR 69.43  sens  69.1  spec  69.7  F1  74.9  AUC  76.2
+  P5 age+sex                   n  687/1354  UAR 81.03  sens  78.1  spec  84.0  F1  83.9  AUC  87.7
+  P5 gmm                       n  687/1354  UAR 69.68  sens  68.6  spec  70.7  F1  74.8  AUC  76.1
+baseline_seed1  (all)
+  P1 age+sex                   n  687/1354  UAR 80.47  sens  76.7  spec  84.3  F1  83.0  AUC  87.6
+  P1 gmm                       n  687/1354  UAR 68.26  sens  68.4  spec  68.1  F1  74.1  AUC  75.3
+  P5 age+sex                   n  687/1354  UAR 80.84  sens  77.5  spec  84.1  F1  83.6  AUC  87.7
+  P5 gmm                       n  687/1354  UAR 69.20  sens  67.7  spec  70.7  F1  74.1  AUC  75.5
+baseline_seed2  (all)
+  P1 age+sex                   n  687/1354  UAR 81.25  sens  78.4  spec  84.1  F1  84.1  AUC  87.7
+  P1 gmm                       n  687/1354  UAR 68.84  sens  68.1  spec  69.6  F1  74.2  AUC  75.0
+  P5 age+sex                   n  687/1354  UAR 80.84  sens  77.4  spec  84.3  F1  83.5  AUC  87.5
+  P5 gmm                       n  687/1354  UAR 69.96  sens  66.8  spec  73.1  F1  74.1  AUC  75.8
+cross_seed0  (all)
+  P2 age+sex                   n   57/ 151  UAR 67.57  sens  75.5  spec  59.6  F1  79.2  AUC  71.1
+  P2 cnn                       n   57/ 151  UAR 57.15  sens  72.2  spec  42.1  F1  74.4  AUC  63.2
+  P2 envelope                  n   57/ 151  UAR 54.83  sens  67.5  spec  42.1  F1  71.3  AUC  60.4
+  P2 full                      n   57/ 151  UAR 60.10  sens  37.7  spec  82.5  F1  52.3  AUC  64.4
+  P2 gmm                       n   57/ 151  UAR 58.80  sens  75.5  spec  42.1  F1  76.5  AUC  61.5
+  P2 gmm16                     n   57/ 151  UAR 59.71  sens  86.1  spec  33.3  F1  81.5  AUC  66.0
+  P2 source                    n   57/ 151  UAR 55.43  sens  82.8  spec  28.1  F1  78.9  AUC  62.7
+cross_seed1  (all)
+  P2 age+sex                   n   57/ 151  UAR 67.57  sens  75.5  spec  59.6  F1  79.2  AUC  71.1
+  P2 cnn                       n   57/ 151  UAR 61.48  sens  56.3  spec  66.7  F1  66.7  AUC  65.1
+  P2 envelope                  n   57/ 151  UAR 50.55  sens  99.3  spec   1.8  F1  84.0  AUC  59.1
+  P2 full                      n   57/ 151  UAR 51.97  sens  98.7  spec   5.3  F1  84.2  AUC  60.0
+  P2 gmm                       n   57/ 151  UAR 60.13  sens  78.1  spec  42.1  F1  78.1  AUC  62.1
+  P2 gmm16                     n   57/ 151  UAR 60.61  sens  91.4  spec  29.8  F1  83.9  AUC  68.1
+  P2 source                    n   57/ 151  UAR 53.07  sens  67.5  spec  38.6  F1  70.8  AUC  58.0
+cross_seed2  (all)
+  P2 age+sex                   n   57/ 151  UAR 67.57  sens  75.5  spec  59.6  F1  79.2  AUC  71.1
+  P2 cnn                       n   57/ 151  UAR 62.82  sens  64.2  spec  61.4  F1  71.9  AUC  66.1
+  P2 envelope                  n   57/ 151  UAR 52.79  sens  82.8  spec  22.8  F1  78.1  AUC  57.7
+  P2 full                      n   57/ 151  UAR 55.68  sens  92.1  spec  19.3  F1  82.7  AUC  65.4
+  P2 gmm                       n   57/ 151  UAR 60.13  sens  78.1  spec  42.1  F1  78.1  AUC  61.4
+  P2 gmm16                     n   57/ 151  UAR 55.87  sens  50.3  spec  61.4  F1  61.0  AUC  62.9
+  P2 source                    n   57/ 151  UAR 56.50  sens  76.2  spec  36.8  F1  76.2  AUC  61.4
+crossnorm_seed0  (level-norm)
+  P2 cnn                       n   57/ 151  UAR 56.91  sens  68.2  spec  45.6  F1  72.3  AUC  63.7
+  P2 envelope                  n   57/ 151  UAR 54.50  sens  66.9  spec  42.1  F1  70.9  AUC  62.2
+  P2 full                      n   57/ 151  UAR 59.65  sens  35.1  spec  84.2  F1  49.8  AUC  65.5
+  P2 gmm                       n   57/ 151  UAR 58.06  sens  82.8  spec  33.3  F1  79.6  AUC  62.8
+  P2 gmm16                     n   57/ 151  UAR 58.88  sens  31.8  spec  86.0  F1  46.4  AUC  62.1
+  P2 source                    n   57/ 151  UAR 55.43  sens  82.8  spec  28.1  F1  78.9  AUC  62.7
+crossnorm_seed1  (level-norm)
+  P2 cnn                       n   57/ 151  UAR 57.83  sens  78.8  spec  36.8  F1  77.8  AUC  66.7
+  P2 envelope                  n   57/ 151  UAR 53.49  sens  94.7  spec  12.3  F1  83.1  AUC  63.8
+  P2 full                      n   57/ 151  UAR 52.02  sens  79.5  spec  24.6  F1  76.4  AUC  59.4
+  P2 gmm                       n   57/ 151  UAR 58.72  sens  84.1  spec  33.3  F1  80.4  AUC  63.3
+  P2 gmm16                     n   57/ 151  UAR 58.91  sens  42.4  spec  75.4  F1  55.9  AUC  62.6
+  P2 source                    n   57/ 151  UAR 53.07  sens  67.5  spec  38.6  F1  70.8  AUC  58.0
+crossnorm_seed2  (level-norm)
+  P2 cnn                       n   57/ 151  UAR 60.29  sens  60.9  spec  59.6  F1  69.2  AUC  65.7
+  P2 envelope                  n   57/ 151  UAR 54.63  sens  74.2  spec  35.1  F1  74.7  AUC  63.1
+  P2 full                      n   57/ 151  UAR 60.98  sens  37.7  spec  84.2  F1  52.5  AUC  66.9
+  P2 gmm                       n   57/ 151  UAR 58.72  sens  84.1  spec  33.3  F1  80.4  AUC  63.0
+  P2 gmm16                     n   57/ 151  UAR 51.29  sens  92.1  spec  10.5  F1  81.5  AUC  67.4
+  P2 source                    n   57/ 151  UAR 56.50  sens  76.2  spec  36.8  F1  76.2  AUC  61.4
+fusion_matched_seed0  (P6 matched)
+  P1 age+sex                   n  321/ 321  UAR 45.17  sens  49.5  spec  40.8  F1  47.5  AUC  41.3
+  P1 cnn                       n  321/ 321  UAR 57.63  sens  56.1  spec  59.2  F1  57.0  AUC  62.5
+  P1 envelope                  n  321/ 321  UAR 60.59  sens  53.9  spec  67.3  F1  57.8  AUC  63.7
+  P1 full                      n  321/ 321  UAR 60.28  sens  57.9  spec  62.6  F1  59.3  AUC  64.0
+  P1 source                    n  321/ 321  UAR 59.81  sens  47.0  spec  72.6  F1  53.9  AUC  62.1
+fusion_matched_seed1  (P6 matched)
+  P1 age+sex                   n  321/ 321  UAR 47.20  sens  39.6  spec  54.8  F1  42.8  AUC  45.9
+  P1 cnn                       n  321/ 321  UAR 57.79  sens  35.8  spec  79.8  F1  45.9  AUC  59.8
+  P1 envelope                  n  321/ 321  UAR 56.70  sens  51.1  spec  62.3  F1  54.1  AUC  59.5
+  P1 full                      n  321/ 321  UAR 58.41  sens  38.3  spec  78.5  F1  48.0  AUC  60.9
+  P1 source                    n  321/ 321  UAR 57.63  sens  59.5  spec  55.8  F1  58.4  AUC  60.5
+fusion_matched_seed2  (P6 matched)
+  P1 age+sex                   n  321/ 321  UAR 43.15  sens  40.8  spec  45.5  F1  41.8  AUC  41.5
+  P1 cnn                       n  321/ 321  UAR 58.26  sens  49.8  spec  66.7  F1  54.4  AUC  63.0
+  P1 envelope                  n  321/ 321  UAR 59.19  sens  57.9  spec  60.4  F1  58.7  AUC  62.6
+  P1 full                      n  321/ 321  UAR 58.26  sens  54.5  spec  62.0  F1  56.6  AUC  62.6
+  P1 source                    n  321/ 321  UAR 59.35  sens  53.6  spec  65.1  F1  56.9  AUC  64.8
+fusion_seed0  (all)
+  P1 age+sex                   n  687/1354  UAR 80.43  sens  76.7  spec  84.1  F1  83.1  AUC  87.6
+  P1 cnn                       n  687/1354  UAR 70.28  sens  61.5  spec  79.0  F1  71.5  AUC  77.7
+  P1 envelope                  n  687/1354  UAR 69.40  sens  61.1  spec  77.7  F1  70.9  AUC  75.8
+  P1 full                      n  687/1354  UAR 71.14  sens  60.0  spec  82.2  F1  71.0  AUC  78.5
+  P1 source                    n  687/1354  UAR 68.01  sens  54.4  spec  81.7  F1  66.4  AUC  73.7
+  P5 age+sex                   n  687/1354  UAR 81.03  sens  78.1  spec  84.0  F1  83.9  AUC  87.7
+  P5 cnn                       n  687/1354  UAR 70.77  sens  64.0  spec  77.6  F1  73.0  AUC  78.1
+  P5 envelope                  n  687/1354  UAR 69.72  sens  64.6  spec  74.8  F1  72.9  AUC  75.6
+  P5 full                      n  687/1354  UAR 71.12  sens  67.4  spec  74.8  F1  74.8  AUC  77.9
+  P5 source                    n  687/1354  UAR 67.94  sens  54.7  spec  81.2  F1  66.6  AUC  74.1
+fusion_seed1  (all)
+  P1 age+sex                   n  687/1354  UAR 80.47  sens  76.7  spec  84.3  F1  83.0  AUC  87.6
+  P1 cnn                       n  687/1354  UAR 70.19  sens  64.1  spec  76.3  F1  72.8  AUC  78.0
+  P1 envelope                  n  687/1354  UAR 69.60  sens  63.4  spec  75.8  F1  72.2  AUC  76.0
+  P1 full                      n  687/1354  UAR 70.54  sens  62.8  spec  78.3  F1  72.2  AUC  77.5
+  P1 source                    n  687/1354  UAR 67.79  sens  54.2  spec  81.4  F1  66.2  AUC  73.5
+  P5 age+sex                   n  687/1354  UAR 80.84  sens  77.5  spec  84.1  F1  83.6  AUC  87.7
+  P5 cnn                       n  687/1354  UAR 70.76  sens  61.9  spec  79.6  F1  71.9  AUC  78.2
+  P5 envelope                  n  687/1354  UAR 67.70  sens  61.6  spec  73.8  F1  70.4  AUC  74.6
+  P5 full                      n  687/1354  UAR 71.38  sens  62.7  spec  80.1  F1  72.6  AUC  78.1
+  P5 source                    n  687/1354  UAR 68.16  sens  54.9  spec  81.4  F1  66.8  AUC  74.3
+fusion_seed2  (all)
+  P1 age+sex                   n  687/1354  UAR 81.25  sens  78.4  spec  84.1  F1  84.1  AUC  87.7
+  P1 cnn                       n  687/1354  UAR 69.62  sens  65.3  spec  73.9  F1  73.1  AUC  76.5
+  P1 envelope                  n  687/1354  UAR 68.83  sens  62.9  spec  74.8  F1  71.6  AUC  75.2
+  P1 full                      n  687/1354  UAR 69.62  sens  65.4  spec  73.8  F1  73.2  AUC  76.9
+  P1 source                    n  687/1354  UAR 67.71  sens  53.0  spec  82.4  F1  65.5  AUC  73.8
+  P5 age+sex                   n  687/1354  UAR 80.84  sens  77.4  spec  84.3  F1  83.5  AUC  87.5
+  P5 cnn                       n  687/1354  UAR 71.49  sens  63.4  spec  79.6  F1  73.0  AUC  78.3
+  P5 envelope                  n  687/1354  UAR 67.45  sens  67.7  spec  67.2  F1  73.4  AUC  73.9
+  P5 full                      n  687/1354  UAR 70.54  sens  67.9  spec  73.2  F1  74.8  AUC  77.6
+  P5 source                    n  687/1354  UAR 67.97  sens  54.7  spec  81.2  F1  66.6  AUC  73.6
+fusion_sexbal_seed0  (sex-bal)
+  P1 age+sex                   n  687/1354  UAR 80.43  sens  76.7  spec  84.1  F1  83.1  AUC  87.6
+  P1 cnn                       n  687/1354  UAR 68.88  sens  68.9  spec  68.9  F1  74.6  AUC  76.4
+  P1 envelope                  n  687/1354  UAR 69.61  sens  64.7  spec  74.5  F1  72.8  AUC  75.1
+  P1 full                      n  687/1354  UAR 71.26  sens  61.0  spec  81.5  F1  71.6  AUC  76.7
+  P1 source                    n  687/1354  UAR 67.82  sens  53.5  spec  82.1  F1  65.8  AUC  72.6
+fusion_sexbal_seed1  (sex-bal)
+  P1 age+sex                   n  687/1354  UAR 80.47  sens  76.7  spec  84.3  F1  83.0  AUC  87.6
+  P1 cnn                       n  687/1354  UAR 70.09  sens  65.5  spec  74.7  F1  73.5  AUC  76.5
+  P1 envelope                  n  687/1354  UAR 69.50  sens  64.9  spec  74.1  F1  72.9  AUC  75.1
+  P1 full                      n  687/1354  UAR 69.95  sens  61.6  spec  78.3  F1  71.4  AUC  77.8
+  P1 source                    n  687/1354  UAR 68.29  sens  52.9  spec  83.7  F1  65.6  AUC  71.8
+fusion_sexbal_seed2  (sex-bal)
+  P1 age+sex                   n  687/1354  UAR 81.25  sens  78.4  spec  84.1  F1  84.1  AUC  87.7
+  P1 cnn                       n  687/1354  UAR 69.15  sens  60.7  spec  77.6  F1  70.6  AUC  75.4
+  P1 envelope                  n  687/1354  UAR 68.72  sens  62.8  spec  74.7  F1  71.5  AUC  75.2
+  P1 full                      n  687/1354  UAR 69.01  sens  62.5  spec  75.5  F1  71.5  AUC  76.7
+  P1 source                    n  687/1354  UAR 67.14  sens  54.7  spec  79.6  F1  66.2  AUC  70.8
+fusion_sizectrl_seed0  (size-ctrl)
+  P1 age+sex                   n  687/1354  UAR 80.43  sens  76.7  spec  84.1  F1  83.1  AUC  87.6
+  P1 cnn                       n  687/1354  UAR 71.48  sens  71.8  spec  71.2  F1  77.0  AUC  78.1
+  P1 envelope                  n  687/1354  UAR 70.08  sens  64.5  spec  75.7  F1  72.9  AUC  75.1
+  P1 full                      n  687/1354  UAR 70.45  sens  64.9  spec  76.0  F1  73.3  AUC  77.3
+  P1 source                    n  687/1354  UAR 67.75  sens  54.3  spec  81.2  F1  66.3  AUC  72.9
+fusion_sizectrl_seed1  (size-ctrl)
+  P1 age+sex                   n  687/1354  UAR 80.47  sens  76.7  spec  84.3  F1  83.0  AUC  87.6
+  P1 cnn                       n  687/1354  UAR 70.95  sens  68.2  spec  73.7  F1  75.2  AUC  77.5
+  P1 envelope                  n  687/1354  UAR 68.82  sens  66.3  spec  71.3  F1  73.3  AUC  75.8
+  P1 full                      n  687/1354  UAR 70.65  sens  62.1  spec  79.2  F1  71.9  AUC  77.0
+  P1 source                    n  687/1354  UAR 68.01  sens  54.9  spec  81.1  F1  66.8  AUC  73.8
+fusion_sizectrl_seed2  (size-ctrl)
+  P1 age+sex                   n  687/1354  UAR 81.25  sens  78.4  spec  84.1  F1  84.1  AUC  87.7
+  P1 cnn                       n  687/1354  UAR 71.03  sens  69.4  spec  72.6  F1  75.7  AUC  77.9
+  P1 envelope                  n  687/1354  UAR 69.44  sens  66.7  spec  72.2  F1  73.8  AUC  75.4
+  P1 full                      n  687/1354  UAR 71.14  sens  64.7  spec  77.6  F1  73.5  AUC  77.3
+  P1 source                    n  687/1354  UAR 67.42  sens  53.6  spec  81.2  F1  65.7  AUC  73.4
+
+3. By sex (P3); in 'all' the age confound is still present, P6 is the clean one
+baseline_matched_seed0
+  P1 age+sex men               n  164/ 164  UAR 47.56  sens  52.4  spec  42.7  F1  50.0  AUC  43.3
+  P1 age+sex women             n  157/ 157  UAR 42.68  sens  46.5  spec  38.9  F1  44.8  AUC  39.7
+  P1 gmm men                   n  164/ 164  UAR 61.28  sens  53.7  spec  68.9  F1  58.1  AUC  66.5
+  P1 gmm women                 n  157/ 157  UAR 57.01  sens  57.3  spec  56.7  F1  57.1  AUC  62.4
+baseline_matched_seed1
+  P1 age+sex men               n  164/ 164  UAR 48.17  sens  40.9  spec  55.5  F1  44.1  AUC  46.4
+  P1 age+sex women             n  157/ 157  UAR 46.18  sens  38.2  spec  54.1  F1  41.5  AUC  45.7
+  P1 gmm men                   n  164/ 164  UAR 60.06  sens  57.9  spec  62.2  F1  59.2  AUC  65.6
+  P1 gmm women                 n  157/ 157  UAR 55.10  sens  61.1  spec  49.0  F1  57.7  AUC  59.4
+baseline_matched_seed2
+  P1 age+sex men               n  164/ 164  UAR 42.68  sens  45.1  spec  40.2  F1  44.0  AUC  40.1
+  P1 age+sex women             n  157/ 157  UAR 43.63  sens  36.3  spec  51.0  F1  39.2  AUC  43.9
+  P1 gmm men                   n  164/ 164  UAR 58.54  sens  51.2  spec  65.9  F1  55.3  AUC  62.2
+  P1 gmm women                 n  157/ 157  UAR 55.73  sens  59.9  spec  51.6  F1  57.5  AUC  56.6
+baseline_seed0
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.5
+  P1 age+sex women             n  428/ 727  UAR 81.46  sens  74.8  spec  88.1  F1  82.3  AUC  89.2
+  P1 gmm men                   n  259/ 627  UAR 69.91  sens  67.6  spec  72.2  F1  75.5  AUC  75.9
+  P1 gmm women                 n  428/ 727  UAR 69.33  sens  70.4  spec  68.2  F1  74.5  AUC  76.1
+baseline_seed1
+  P1 age+sex men               n  259/ 627  UAR 78.63  sens  79.3  spec  78.0  F1  84.2  AUC  85.4
+  P1 age+sex women             n  428/ 727  UAR 81.25  sens  74.4  spec  88.1  F1  82.0  AUC  89.2
+  P1 gmm men                   n  259/ 627  UAR 68.02  sens  67.3  spec  68.7  F1  74.7  AUC  73.9
+  P1 gmm women                 n  428/ 727  UAR 68.54  sens  69.3  spec  67.8  F1  73.6  AUC  75.9
+baseline_seed2
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.6
+  P1 age+sex women             n  428/ 727  UAR 82.97  sens  77.9  spec  88.1  F1  84.2  AUC  89.2
+  P1 gmm men                   n  259/ 627  UAR 69.46  sens  68.3  spec  70.7  F1  75.7  AUC  75.0
+  P1 gmm women                 n  428/ 727  UAR 68.44  sens  68.0  spec  68.9  F1  73.0  AUC  74.8
+fusion_matched_seed0
+  P1 age+sex men               n  164/ 164  UAR 47.56  sens  52.4  spec  42.7  F1  50.0  AUC  43.3
+  P1 age+sex women             n  157/ 157  UAR 42.68  sens  46.5  spec  38.9  F1  44.8  AUC  39.7
+  P1 cnn men                   n  164/ 164  UAR 58.84  sens  53.0  spec  64.6  F1  56.3  AUC  65.6
+  P1 cnn women                 n  157/ 157  UAR 56.37  sens  59.2  spec  53.5  F1  57.6  AUC  59.1
+  P1 envelope men              n  164/ 164  UAR 60.67  sens  43.9  spec  77.4  F1  52.7  AUC  64.2
+  P1 envelope women            n  157/ 157  UAR 60.51  sens  64.3  spec  56.7  F1  62.0  AUC  63.0
+  P1 full men                  n  164/ 164  UAR 64.33  sens  57.3  spec  71.3  F1  61.6  AUC  67.6
+  P1 full women                n  157/ 157  UAR 56.05  sens  58.6  spec  53.5  F1  57.1  AUC  59.5
+  P1 source men                n  164/ 164  UAR 59.76  sens  42.1  spec  77.4  F1  51.1  AUC  65.6
+  P1 source women              n  157/ 157  UAR 59.87  sens  52.2  spec  67.5  F1  56.6  AUC  58.1
+fusion_matched_seed1
+  P1 age+sex men               n  164/ 164  UAR 48.17  sens  40.9  spec  55.5  F1  44.1  AUC  46.4
+  P1 age+sex women             n  157/ 157  UAR 46.18  sens  38.2  spec  54.1  F1  41.5  AUC  45.7
+  P1 cnn men                   n  164/ 164  UAR 61.59  sens  39.0  spec  84.1  F1  50.4  AUC  62.4
+  P1 cnn women                 n  157/ 157  UAR 53.82  sens  32.5  spec  75.2  F1  41.3  AUC  57.2
+  P1 envelope men              n  164/ 164  UAR 56.10  sens  44.5  spec  67.7  F1  50.3  AUC  58.7
+  P1 envelope women            n  157/ 157  UAR 57.32  sens  58.0  spec  56.7  F1  57.6  AUC  60.4
+  P1 full men                  n  164/ 164  UAR 60.67  sens  36.6  spec  84.8  F1  48.2  AUC  64.7
+  P1 full women                n  157/ 157  UAR 56.05  sens  40.1  spec  72.0  F1  47.7  AUC  57.0
+  P1 source men                n  164/ 164  UAR 60.98  sens  51.8  spec  70.1  F1  57.0  AUC  63.0
+  P1 source women              n  157/ 157  UAR 54.14  sens  67.5  spec  40.8  F1  59.6  AUC  57.1
+fusion_matched_seed2
+  P1 age+sex men               n  164/ 164  UAR 42.68  sens  45.1  spec  40.2  F1  44.0  AUC  40.1
+  P1 age+sex women             n  157/ 157  UAR 43.63  sens  36.3  spec  51.0  F1  39.2  AUC  43.9
+  P1 cnn men                   n  164/ 164  UAR 61.59  sens  48.2  spec  75.0  F1  55.6  AUC  68.1
+  P1 cnn women                 n  157/ 157  UAR 54.78  sens  51.6  spec  58.0  F1  53.3  AUC  57.5
+  P1 envelope men              n  164/ 164  UAR 61.28  sens  48.2  spec  74.4  F1  55.4  AUC  65.1
+  P1 envelope women            n  157/ 157  UAR 57.01  sens  68.2  spec  45.9  F1  61.3  AUC  60.3
+  P1 full men                  n  164/ 164  UAR 61.59  sens  54.9  spec  68.3  F1  58.8  AUC  66.7
+  P1 full women                n  157/ 157  UAR 54.78  sens  54.1  spec  55.4  F1  54.5  AUC  58.2
+  P1 source men                n  164/ 164  UAR 62.20  sens  50.6  spec  73.8  F1  57.2  AUC  67.6
+  P1 source women              n  157/ 157  UAR 56.37  sens  56.7  spec  56.1  F1  56.5  AUC  61.7
+fusion_seed0
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.5
+  P1 age+sex women             n  428/ 727  UAR 81.46  sens  74.8  spec  88.1  F1  82.3  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 71.09  sens  63.8  spec  78.4  F1  73.9  AUC  77.2
+  P1 cnn women                 n  428/ 727  UAR 69.50  sens  59.6  spec  79.4  F1  69.4  AUC  77.5
+  P1 envelope men              n  259/ 627  UAR 70.15  sens  65.4  spec  74.9  F1  74.4  AUC  76.4
+  P1 envelope women            n  428/ 727  UAR 68.40  sens  57.4  spec  79.4  F1  67.7  AUC  75.0
+  P1 full men                  n  259/ 627  UAR 72.68  sens  64.3  spec  81.1  F1  74.7  AUC  78.3
+  P1 full women                n  428/ 727  UAR 69.67  sens  56.4  spec  82.9  F1  67.8  AUC  78.2
+  P1 source men                n  259/ 627  UAR 72.44  sens  66.5  spec  78.4  F1  75.8  AUC  76.7
+  P1 source women              n  428/ 727  UAR 63.76  sens  43.9  spec  83.6  F1  57.2  AUC  71.5
+fusion_seed1
+  P1 age+sex men               n  259/ 627  UAR 78.63  sens  79.3  spec  78.0  F1  84.2  AUC  85.4
+  P1 age+sex women             n  428/ 727  UAR 81.25  sens  74.4  spec  88.1  F1  82.0  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 69.66  sens  69.1  spec  70.3  F1  76.2  AUC  77.4
+  P1 cnn women                 n  428/ 727  UAR 69.87  sens  59.8  spec  79.9  F1  69.7  AUC  78.1
+  P1 envelope men              n  259/ 627  UAR 69.29  sens  67.1  spec  71.4  F1  75.0  AUC  74.4
+  P1 envelope women            n  428/ 727  UAR 69.31  sens  60.1  spec  78.5  F1  69.6  AUC  76.8
+  P1 full men                  n  259/ 627  UAR 71.52  sens  67.0  spec  76.1  F1  75.7  AUC  76.2
+  P1 full women                n  428/ 727  UAR 69.41  sens  59.1  spec  79.7  F1  69.1  AUC  78.2
+  P1 source men                n  259/ 627  UAR 70.31  sens  65.7  spec  74.9  F1  74.6  AUC  76.6
+  P1 source women              n  428/ 727  UAR 64.79  sens  44.3  spec  85.3  F1  57.9  AUC  70.7
+fusion_seed2
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.6
+  P1 age+sex women             n  428/ 727  UAR 82.97  sens  77.9  spec  88.1  F1  84.2  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 70.30  sens  70.3  spec  70.3  F1  77.0  AUC  76.2
+  P1 cnn women                 n  428/ 727  UAR 68.55  sens  60.9  spec  76.2  F1  69.7  AUC  76.4
+  P1 envelope men              n  259/ 627  UAR 70.21  sens  66.7  spec  73.7  F1  75.1  AUC  74.8
+  P1 envelope women            n  428/ 727  UAR 67.51  sens  59.6  spec  75.5  F1  68.5  AUC  75.1
+  P1 full men                  n  259/ 627  UAR 69.47  sens  69.1  spec  69.9  F1  76.1  AUC  76.7
+  P1 full women                n  428/ 727  UAR 69.24  sens  62.3  spec  76.2  F1  70.7  AUC  76.7
+  P1 source men                n  259/ 627  UAR 70.68  sens  64.9  spec  76.4  F1  74.3  AUC  76.1
+  P1 source women              n  428/ 727  UAR 64.38  sens  42.8  spec  86.0  F1  56.6  AUC  71.8
+fusion_sexbal_seed0
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.5
+  P1 age+sex women             n  428/ 727  UAR 81.46  sens  74.8  spec  88.1  F1  82.3  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 71.68  sens  67.3  spec  76.1  F1  76.0  AUC  78.6
+  P1 cnn women                 n  428/ 727  UAR 67.39  sens  70.3  spec  64.5  F1  73.5  AUC  75.4
+  P1 envelope men              n  259/ 627  UAR 70.17  sens  64.3  spec  76.1  F1  73.8  AUC  75.6
+  P1 envelope women            n  428/ 727  UAR 69.33  sens  65.1  spec  73.6  F1  72.0  AUC  74.9
+  P1 full men                  n  259/ 627  UAR 72.38  sens  62.5  spec  82.2  F1  73.6  AUC  77.1
+  P1 full women                n  428/ 727  UAR 70.39  sens  59.7  spec  81.1  F1  69.9  AUC  76.2
+  P1 source men                n  259/ 627  UAR 72.47  sens  60.8  spec  84.2  F1  72.6  AUC  78.6
+  P1 source women              n  428/ 727  UAR 64.08  sens  47.3  spec  80.8  F1  59.7  AUC  67.7
+fusion_sexbal_seed1
+  P1 age+sex men               n  259/ 627  UAR 78.63  sens  79.3  spec  78.0  F1  84.2  AUC  85.4
+  P1 age+sex women             n  428/ 727  UAR 81.25  sens  74.4  spec  88.1  F1  82.0  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 71.57  sens  67.5  spec  75.7  F1  76.0  AUC  76.9
+  P1 cnn women                 n  428/ 727  UAR 68.94  sens  63.8  spec  74.1  F1  71.3  AUC  75.9
+  P1 envelope men              n  259/ 627  UAR 71.41  sens  64.4  spec  78.4  F1  74.3  AUC  75.9
+  P1 envelope women            n  428/ 727  UAR 68.42  sens  65.3  spec  71.5  F1  71.8  AUC  74.6
+  P1 full men                  n  259/ 627  UAR 71.24  sens  61.4  spec  81.1  F1  72.6  AUC  77.4
+  P1 full women                n  428/ 727  UAR 69.20  sens  61.8  spec  76.6  F1  70.4  AUC  78.0
+  P1 source men                n  259/ 627  UAR 71.57  sens  60.1  spec  83.0  F1  71.9  AUC  75.9
+  P1 source women              n  428/ 727  UAR 65.37  sens  46.6  spec  84.1  F1  59.8  AUC  68.6
+fusion_sexbal_seed2
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.6
+  P1 age+sex women             n  428/ 727  UAR 82.97  sens  77.9  spec  88.1  F1  84.2  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 68.28  sens  59.3  spec  77.2  F1  70.3  AUC  73.5
+  P1 cnn women                 n  428/ 727  UAR 69.85  sens  61.9  spec  77.8  F1  70.8  AUC  76.5
+  P1 envelope men              n  259/ 627  UAR 70.42  sens  62.8  spec  78.0  F1  73.1  AUC  76.3
+  P1 envelope women            n  428/ 727  UAR 67.69  sens  62.7  spec  72.7  F1  70.2  AUC  74.6
+  P1 full men                  n  259/ 627  UAR 68.38  sens  63.8  spec  73.0  F1  72.9  AUC  75.5
+  P1 full women                n  428/ 727  UAR 69.23  sens  61.3  spec  77.1  F1  70.2  AUC  77.2
+  P1 source men                n  259/ 627  UAR 70.70  sens  61.1  spec  80.3  F1  72.2  AUC  75.3
+  P1 source women              n  428/ 727  UAR 64.16  sens  49.1  spec  79.2  F1  60.9  AUC  67.0
+fusion_sizectrl_seed0
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.5
+  P1 age+sex women             n  428/ 727  UAR 81.46  sens  74.8  spec  88.1  F1  82.3  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 70.72  sens  74.6  spec  66.8  F1  79.3  AUC  77.5
+  P1 cnn women                 n  428/ 727  UAR 71.58  sens  69.3  spec  73.8  F1  75.1  AUC  78.2
+  P1 envelope men              n  259/ 627  UAR 70.63  sens  69.1  spec  72.2  F1  76.5  AUC  75.4
+  P1 envelope women            n  428/ 727  UAR 69.16  sens  60.5  spec  77.8  F1  69.7  AUC  74.3
+  P1 full men                  n  259/ 627  UAR 71.40  sens  69.1  spec  73.7  F1  76.8  AUC  76.4
+  P1 full women                n  428/ 727  UAR 69.34  sens  61.3  spec  77.3  F1  70.2  AUC  77.9
+  P1 source men                n  259/ 627  UAR 71.12  sens  66.2  spec  76.1  F1  75.2  AUC  76.5
+  P1 source women              n  428/ 727  UAR 64.18  sens  44.0  spec  84.3  F1  57.5  AUC  69.8
+fusion_sizectrl_seed1
+  P1 age+sex men               n  259/ 627  UAR 78.63  sens  79.3  spec  78.0  F1  84.2  AUC  85.4
+  P1 age+sex women             n  428/ 727  UAR 81.25  sens  74.4  spec  88.1  F1  82.0  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 70.10  sens  69.5  spec  70.7  F1  76.6  AUC  76.4
+  P1 cnn women                 n  428/ 727  UAR 71.30  sens  67.1  spec  75.5  F1  73.9  AUC  77.6
+  P1 envelope men              n  259/ 627  UAR 69.39  sens  68.9  spec  69.9  F1  76.0  AUC  74.9
+  P1 envelope women            n  428/ 727  UAR 68.15  sens  64.1  spec  72.2  F1  71.0  AUC  75.9
+  P1 full men                  n  259/ 627  UAR 72.51  sens  65.9  spec  79.2  F1  75.5  AUC  76.9
+  P1 full women                n  428/ 727  UAR 69.04  sens  58.9  spec  79.2  F1  68.8  AUC  76.6
+  P1 source men                n  259/ 627  UAR 70.42  sens  65.6  spec  75.3  F1  74.6  AUC  76.8
+  P1 source women              n  428/ 727  UAR 65.19  sens  45.8  spec  84.6  F1  59.1  AUC  71.2
+fusion_sizectrl_seed2
+  P1 age+sex men               n  259/ 627  UAR 78.28  sens  78.9  spec  77.6  F1  83.9  AUC  85.6
+  P1 age+sex women             n  428/ 727  UAR 82.97  sens  77.9  spec  88.1  F1  84.2  AUC  89.2
+  P1 cnn men                   n  259/ 627  UAR 68.79  sens  70.0  spec  67.6  F1  76.3  AUC  77.3
+  P1 cnn women                 n  428/ 727  UAR 72.31  sens  68.9  spec  75.7  F1  75.2  AUC  77.9
+  P1 envelope men              n  259/ 627  UAR 68.01  sens  69.2  spec  66.8  F1  75.7  AUC  75.2
+  P1 envelope women            n  428/ 727  UAR 69.99  sens  64.5  spec  75.5  F1  72.1  AUC  75.2
+  P1 full men                  n  259/ 627  UAR 71.72  sens  67.0  spec  76.4  F1  75.8  AUC  76.1
+  P1 full women                n  428/ 727  UAR 70.50  sens  62.7  spec  78.3  F1  71.5  AUC  77.8
+  P1 source men                n  259/ 627  UAR 70.27  sens  66.0  spec  74.5  F1  74.8  AUC  76.5
+  P1 source women              n  428/ 727  UAR 64.10  sens  42.9  spec  85.3  F1  56.6  AUC  71.0
+  per sex over seeds, and paired differences (noise about ±1.5 UAR points per sex):
+  P6 matched age+sex   men   seeds [0, 1, 2]  UAR 46.14 ± 3.01
+  P6 matched age+sex   women seeds [0, 1, 2]  UAR 44.16 ± 1.81
+  P6 matched cnn       men   seeds [0, 1, 2]  UAR 60.67 ± 1.58
+  P6 matched cnn       women seeds [0, 1, 2]  UAR 54.99 ± 1.29
+  P6 matched envelope  men   seeds [0, 1, 2]  UAR 59.35 ± 2.83
+  P6 matched envelope  women seeds [0, 1, 2]  UAR 58.28 ± 1.94
+  P6 matched full      men   seeds [0, 1, 2]  UAR 62.20 ± 1.90
+  P6 matched full      women seeds [0, 1, 2]  UAR 55.63 ± 0.74
+  P6 matched gmm       men   seeds [0, 1, 2]  UAR 59.96 ± 1.37
+  P6 matched gmm       women seeds [0, 1, 2]  UAR 55.94 ± 0.97
+  P6 matched source    men   seeds [0, 1, 2]  UAR 60.98 ± 1.22
+  P6 matched source    women seeds [0, 1, 2]  UAR 56.79 ± 2.89
+  all        age+sex   men   seeds [0, 1, 2]  UAR 78.39 ± 0.20
+  all        age+sex   women seeds [0, 1, 2]  UAR 81.89 ± 0.94
+  all        cnn       men   seeds [0, 1, 2]  UAR 70.35 ± 0.71
+  all        cnn       women seeds [0, 1, 2]  UAR 69.31 ± 0.68
+  all        envelope  men   seeds [0, 1, 2]  UAR 69.88 ± 0.51
+  all        envelope  women seeds [0, 1, 2]  UAR 68.41 ± 0.90
+  all        full      men   seeds [0, 1, 2]  UAR 71.22 ± 1.62
+  all        full      women seeds [0, 1, 2]  UAR 69.44 ± 0.22
+  all        gmm       men   seeds [0, 1, 2]  UAR 69.13 ± 0.99
+  all        gmm       women seeds [0, 1, 2]  UAR 68.77 ± 0.49
+  all        source    men   seeds [0, 1, 2]  UAR 71.14 ± 1.14
+  all        source    women seeds [0, 1, 2]  UAR 64.31 ± 0.52
+  sex-bal    age+sex   men   seeds [0, 1, 2]  UAR 78.39 ± 0.20
+  sex-bal    age+sex   women seeds [0, 1, 2]  UAR 81.89 ± 0.94
+  sex-bal    cnn       men   seeds [0, 1, 2]  UAR 70.51 ± 1.94
+  sex-bal    cnn       women seeds [0, 1, 2]  UAR 68.73 ± 1.25
+  sex-bal    envelope  men   seeds [0, 1, 2]  UAR 70.66 ± 0.66
+  sex-bal    envelope  women seeds [0, 1, 2]  UAR 68.48 ± 0.82
+  sex-bal    full      men   seeds [0, 1, 2]  UAR 70.67 ± 2.06
+  sex-bal    full      women seeds [0, 1, 2]  UAR 69.60 ± 0.68
+  sex-bal    source    men   seeds [0, 1, 2]  UAR 71.58 ± 0.89
+  sex-bal    source    women seeds [0, 1, 2]  UAR 64.54 ± 0.72
+  size-ctrl  age+sex   men   seeds [0, 1, 2]  UAR 78.39 ± 0.20
+  size-ctrl  age+sex   women seeds [0, 1, 2]  UAR 81.89 ± 0.94
+  size-ctrl  cnn       men   seeds [0, 1, 2]  UAR 69.87 ± 0.98
+  size-ctrl  cnn       women seeds [0, 1, 2]  UAR 71.73 ± 0.52
+  size-ctrl  envelope  men   seeds [0, 1, 2]  UAR 69.34 ± 1.31
+  size-ctrl  envelope  women seeds [0, 1, 2]  UAR 69.10 ± 0.92
+  size-ctrl  full      men   seeds [0, 1, 2]  UAR 71.88 ± 0.57
+  size-ctrl  full      women seeds [0, 1, 2]  UAR 69.63 ± 0.77
+  size-ctrl  source    men   seeds [0, 1, 2]  UAR 70.61 ± 0.46
+  size-ctrl  source    women seeds [0, 1, 2]  UAR 64.49 ± 0.61
+  sex-bal − size-ctrl age+sex   men   +0.00, +0.00, +0.00  (seeds [0, 1, 2])
+  sex-bal − size-ctrl age+sex   women +0.00, +0.00, +0.00  (seeds [0, 1, 2])
+  sex-bal − size-ctrl cnn       men   +0.96, +1.47, -0.52  (seeds [0, 1, 2])
+  sex-bal − size-ctrl cnn       women -4.19, -2.35, -2.46  (seeds [0, 1, 2])
+  sex-bal − size-ctrl envelope  men   -0.46, +2.01, +2.41  (seeds [0, 1, 2])
+  sex-bal − size-ctrl envelope  women +0.17, +0.27, -2.30  (seeds [0, 1, 2])
+  sex-bal − size-ctrl full      men   +0.98, -1.27, -3.33  (seeds [0, 1, 2])
+  sex-bal − size-ctrl full      women +1.04, +0.16, -1.27  (seeds [0, 1, 2])
+  sex-bal − size-ctrl source    men   +1.34, +1.15, +0.42  (seeds [0, 1, 2])
+  sex-bal − size-ctrl source    women -0.10, +0.18, +0.06  (seeds [0, 1, 2])
+  size-ctrl − all age+sex   men   +0.00, +0.00, +0.00  (seeds [0, 1, 2])
+  size-ctrl − all age+sex   women +0.00, +0.00, +0.00  (seeds [0, 1, 2])
+  size-ctrl − all cnn       men   -0.37, +0.43, -1.51  (seeds [0, 1, 2])
+  size-ctrl − all cnn       women +2.08, +1.43, +3.76  (seeds [0, 1, 2])
+  size-ctrl − all envelope  men   +0.48, +0.10, -2.20  (seeds [0, 1, 2])
+  size-ctrl − all envelope  women +0.76, -1.16, +2.48  (seeds [0, 1, 2])
+  size-ctrl − all full      men   -1.28, +0.99, +2.25  (seeds [0, 1, 2])
+  size-ctrl − all full      women -0.33, -0.37, +1.26  (seeds [0, 1, 2])
+  size-ctrl − all source    men   -1.32, +0.11, -0.41  (seeds [0, 1, 2])
+  size-ctrl − all source    women +0.42, +0.41, -0.28  (seeds [0, 1, 2])
+
+4. Over seeds (mean ± sd of UAR / AUC); expected noise: about ±2 UAR points for P6 (321 per class), ±4 for P2 (57 healthy)
+  P6 matched P1 age+sex   seeds [0, 1, 2]  UAR 45.17 ± 2.02  AUC  42.9 ± 2.6
+  P6 matched P1 cnn       seeds [0, 1, 2]  UAR 57.89 ± 0.32  AUC  61.8 ± 1.7
+  P6 matched P1 envelope  seeds [0, 1, 2]  UAR 58.83 ± 1.97  AUC  61.9 ± 2.1
+  P6 matched P1 full      seeds [0, 1, 2]  UAR 58.98 ± 1.13  AUC  62.5 ± 1.6
+  P6 matched P1 gmm       seeds [0, 1, 2]  UAR 58.00 ± 1.06  AUC  62.2 ± 2.7
+  P6 matched P1 source    seeds [0, 1, 2]  UAR 58.93 ± 1.15  AUC  62.5 ± 2.1
+  P6 matched P5 age+sex   seeds [0, 1, 2]  UAR 44.44 ± 0.94  AUC  43.1 ± 0.7
+  P6 matched P5 gmm       seeds [0, 1, 2]  UAR 57.89 ± 1.04  AUC  61.1 ± 1.3
+  all        P1 age+sex   seeds [0, 1, 2]  UAR 80.72 ± 0.46  AUC  87.6 ± 0.1
+  all        P1 cnn       seeds [0, 1, 2]  UAR 70.03 ± 0.36  AUC  77.4 ± 0.8
+  all        P1 envelope  seeds [0, 1, 2]  UAR 69.28 ± 0.40  AUC  75.7 ± 0.5
+  all        P1 full      seeds [0, 1, 2]  UAR 70.43 ± 0.77  AUC  77.6 ± 0.8
+  all        P1 gmm       seeds [0, 1, 2]  UAR 68.84 ± 0.58  AUC  75.5 ± 0.6
+  all        P1 source    seeds [0, 1, 2]  UAR 67.84 ± 0.16  AUC  73.7 ± 0.2
+  all        P2 age+sex   seeds [0, 1, 2]  UAR 67.57 ± 0.00  AUC  71.1 ± 0.0
+  all        P2 cnn       seeds [0, 1, 2]  UAR 60.48 ± 2.97  AUC  64.8 ± 1.5
+  all        P2 envelope  seeds [0, 1, 2]  UAR 52.72 ± 2.14  AUC  59.1 ± 1.4
+  all        P2 full      seeds [0, 1, 2]  UAR 55.92 ± 4.07  AUC  63.3 ± 2.9
+  all        P2 gmm       seeds [0, 1, 2]  UAR 59.68 ± 0.76  AUC  61.7 ± 0.4
+  all        P2 gmm16     seeds [0, 1, 2]  UAR 58.73 ± 2.52  AUC  65.7 ± 2.6
+  all        P2 source    seeds [0, 1, 2]  UAR 55.00 ± 1.75  AUC  60.7 ± 2.5
+  all        P5 age+sex   seeds [0, 1, 2]  UAR 80.90 ± 0.11  AUC  87.6 ± 0.1
+  all        P5 cnn       seeds [0, 1, 2]  UAR 71.01 ± 0.42  AUC  78.2 ± 0.1
+  all        P5 envelope  seeds [0, 1, 2]  UAR 68.29 ± 1.25  AUC  74.7 ± 0.9
+  all        P5 full      seeds [0, 1, 2]  UAR 71.02 ± 0.43  AUC  77.9 ± 0.3
+  all        P5 gmm       seeds [0, 1, 2]  UAR 69.61 ± 0.38  AUC  75.8 ± 0.3
+  all        P5 source    seeds [0, 1, 2]  UAR 68.02 ± 0.12  AUC  74.0 ± 0.3
+  level-norm P2 cnn       seeds [0, 1, 2]  UAR 58.34 ± 1.75  AUC  65.3 ± 1.5
+  level-norm P2 envelope  seeds [0, 1, 2]  UAR 54.21 ± 0.62  AUC  63.0 ± 0.8
+  level-norm P2 full      seeds [0, 1, 2]  UAR 57.55 ± 4.84  AUC  63.9 ± 4.0
+  level-norm P2 gmm       seeds [0, 1, 2]  UAR 58.50 ± 0.38  AUC  63.0 ± 0.2
+  level-norm P2 gmm16     seeds [0, 1, 2]  UAR 56.36 ± 4.39  AUC  64.0 ± 2.9
+  level-norm P2 source    seeds [0, 1, 2]  UAR 55.00 ± 1.75  AUC  60.7 ± 2.5
+  sex-bal    P1 age+sex   seeds [0, 1, 2]  UAR 80.72 ± 0.46  AUC  87.6 ± 0.1
+  sex-bal    P1 cnn       seeds [0, 1, 2]  UAR 69.37 ± 0.64  AUC  76.1 ± 0.6
+  sex-bal    P1 envelope  seeds [0, 1, 2]  UAR 69.28 ± 0.48  AUC  75.1 ± 0.1
+  sex-bal    P1 full      seeds [0, 1, 2]  UAR 70.08 ± 1.13  AUC  77.1 ± 0.6
+  sex-bal    P1 source    seeds [0, 1, 2]  UAR 67.75 ± 0.58  AUC  71.7 ± 0.9
+  size-ctrl  P1 age+sex   seeds [0, 1, 2]  UAR 80.72 ± 0.46  AUC  87.6 ± 0.1
+  size-ctrl  P1 cnn       seeds [0, 1, 2]  UAR 71.15 ± 0.29  AUC  77.8 ± 0.3
+  size-ctrl  P1 envelope  seeds [0, 1, 2]  UAR 69.45 ± 0.63  AUC  75.4 ± 0.3
+  size-ctrl  P1 full      seeds [0, 1, 2]  UAR 70.75 ± 0.36  AUC  77.2 ± 0.2
+  size-ctrl  P1 source    seeds [0, 1, 2]  UAR 67.73 ± 0.30  AUC  73.3 ± 0.5
+  paired UAR differences within a seed:
+  all        P1 full − cnn: +0.86, +0.35, +0.00  (seeds [0, 1, 2])
+  all        P1 full − gmm: +1.72, +2.29, +0.78  (seeds [0, 1, 2])
+  all        P1 full − age+sex: -9.29, -9.93, -11.63  (seeds [0, 1, 2])
+  all        P1 gmm − age+sex: -11.01, -12.21, -12.41  (seeds [0, 1, 2])
+  P6 matched P1 full − cnn: +2.65, +0.62, +0.00  (seeds [0, 1, 2])
+  P6 matched P1 full − gmm: +1.09, +0.78, +1.09  (seeds [0, 1, 2])
+  P6 matched P1 full − age+sex: +15.11, +11.21, +15.11  (seeds [0, 1, 2])
+  P6 matched P1 gmm − age+sex: +14.02, +10.44, +14.02  (seeds [0, 1, 2])
+  sex-bal    P1 full − cnn: +2.38, -0.14, -0.13  (seeds [0, 1, 2])
+  sex-bal    P1 full − age+sex: -9.18, -10.52, -12.23  (seeds [0, 1, 2])
+  size-ctrl  P1 full − cnn: -1.03, -0.30, +0.11  (seeds [0, 1, 2])
+  size-ctrl  P1 full − age+sex: -9.98, -9.82, -10.11  (seeds [0, 1, 2])
+  speaker leakage, P5 − P1 UAR within a seed:
+  P6 matched age+sex   +0.16, -3.74, +1.40  (seeds [0, 1, 2])
+  P6 matched gmm       -0.78, -0.93, +1.40  (seeds [0, 1, 2])
+  all        age+sex   +0.59, +0.37, -0.41  (seeds [0, 1, 2])
+  all        cnn       +0.49, +0.57, +1.88  (seeds [0, 1, 2])
+  all        envelope  +0.32, -1.91, -1.38  (seeds [0, 1, 2])
+  all        full      -0.02, +0.84, +0.93  (seeds [0, 1, 2])
+  all        gmm       +0.25, +0.94, +1.12  (seeds [0, 1, 2])
+  all        source    -0.07, +0.37, +0.27  (seeds [0, 1, 2])
+  baseline_matched_seed0: 7.6 % of recordings have their speaker in another P5 fold (6 healthy, 43 pathological); scored on those recordings only:
+    P1 gmm       UAR 64.73  sens  62.8  spec  66.7
+    P5 gmm       UAR 49.22  sens  65.1  spec  33.3
+  baseline_matched_seed1: 9.5 % of recordings have their speaker in another P5 fold (8 healthy, 53 pathological); scored on those recordings only:
+    P1 gmm       UAR 50.83  sens  64.2  spec  37.5
+    P5 gmm       UAR 50.83  sens  64.2  spec  37.5
+  baseline_matched_seed2: 7.3 % of recordings have their speaker in another P5 fold (6 healthy, 41 pathological); scored on those recordings only:
+    P1 gmm       UAR 33.94  sens  51.2  spec  16.7
+    P5 gmm       UAR 54.27  sens  58.5  spec  50.0
+  baseline_seed0: 23.7 % of recordings have their speaker in another P5 fold (27 healthy, 456 pathological); scored on those recordings only:
+    P1 gmm       UAR 64.52  sens  77.2  spec  51.9
+    P5 gmm       UAR 66.59  sens  77.6  spec  55.6
+  baseline_seed1: 24.1 % of recordings have their speaker in another P5 fold (28 healthy, 463 pathological); scored on those recordings only:
+    P1 gmm       UAR 60.80  sens  75.2  spec  46.4
+    P5 gmm       UAR 60.69  sens  74.9  spec  46.4
+  baseline_seed2: 24.2 % of recordings have their speaker in another P5 fold (24 healthy, 469 pathological); scored on those recordings only:
+    P1 gmm       UAR 60.55  sens  75.3  spec  45.8
+    P5 gmm       UAR 65.04  sens  75.9  spec  54.2
+  fusion_seed0: 23.7 % of recordings have their speaker in another P5 fold (27 healthy, 456 pathological); scored on those recordings only:
+    P1 cnn       UAR 66.78  sens  66.9  spec  66.7
+    P1 envelope  UAR 72.56  sens  71.1  spec  74.1
+    P1 full      UAR 66.89  sens  67.1  spec  66.7
+    P1 source    UAR 71.24  sens  64.7  spec  77.8
+    P5 cnn       UAR 62.76  sens  70.0  spec  55.6
+    P5 envelope  UAR 70.29  sens  73.9  spec  66.7
+    P5 full      UAR 69.75  sens  76.5  spec  63.0
+    P5 source    UAR 77.23  sens  65.6  spec  88.9
+  fusion_seed1: 24.1 % of recordings have their speaker in another P5 fold (28 healthy, 463 pathological); scored on those recordings only:
+    P1 cnn       UAR 66.70  sens  69.1  spec  64.3
+    P1 envelope  UAR 72.65  sens  73.9  spec  71.4
+    P1 full      UAR 63.13  sens  69.1  spec  57.1
+    P1 source    UAR 71.58  sens  64.6  spec  78.6
+    P5 cnn       UAR 63.02  sens  68.9  spec  57.1
+    P5 envelope  UAR 68.00  sens  71.7  spec  64.3
+    P5 full      UAR 70.27  sens  69.1  spec  71.4
+    P5 source    UAR 71.36  sens  64.1  spec  78.6
+  fusion_seed2: 24.2 % of recordings have their speaker in another P5 fold (24 healthy, 469 pathological); scored on those recordings only:
+    P1 cnn       UAR 60.29  sens  70.6  spec  50.0
+    P1 envelope  UAR 70.33  sens  74.0  spec  66.7
+    P1 full      UAR 59.16  sens  72.5  spec  45.8
+    P1 source    UAR 74.88  sens  62.3  spec  87.5
+    P5 cnn       UAR 70.49  sens  70.1  spec  70.8
+    P5 envelope  UAR 67.65  sens  77.0  spec  58.3
+    P5 full      UAR 65.25  sens  76.3  spec  54.2
+    P5 source    UAR 73.86  sens  64.4  spec  83.3
+
+5. Scoring-only exclusion of the 'Gesangsstimme'-only sessions (models not retrained)
+baseline_matched_seed0: 10 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35]
+  P1 age+sex   UAR 45.17 → 45.65 (+0.47); called pathological 2/10
+  P1 gmm       UAR 59.19 → 59.44 (+0.25); called pathological 4/10
+  P5 gmm       UAR 58.41 → 58.83 (+0.41); called pathological 3/10
+baseline_matched_seed1: 10 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 39]
+  P1 age+sex   UAR 47.20 → 47.51 (+0.31); called pathological 2/10
+  P1 gmm       UAR 57.63 → 57.62 (-0.01); called pathological 6/10
+  P5 gmm       UAR 56.70 → 56.60 (-0.10); called pathological 6/10
+baseline_matched_seed2: 10 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 39]
+  P1 age+sex   UAR 43.15 → 43.16 (+0.01); called pathological 4/10
+  P1 gmm       UAR 57.17 → 57.41 (+0.25); called pathological 4/10
+  P5 gmm       UAR 58.57 → 58.57 (+0.00); called pathological 6/10
+baseline_seed0: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.43 → 80.75 (+0.32); called pathological 3/15
+  P1 gmm       UAR 69.43 → 69.70 (+0.28); called pathological 3/15
+  P5 gmm       UAR 69.68 → 69.95 (+0.27); called pathological 3/15
+baseline_seed1: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.47 → 80.79 (+0.32); called pathological 3/15
+  P1 gmm       UAR 68.26 → 68.53 (+0.27); called pathological 3/15
+  P5 gmm       UAR 69.20 → 69.46 (+0.27); called pathological 3/15
+baseline_seed2: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 81.25 → 81.57 (+0.33); called pathological 3/15
+  P1 gmm       UAR 68.84 → 69.11 (+0.27); called pathological 3/15
+  P5 gmm       UAR 69.96 → 70.18 (+0.23); called pathological 4/15
+fusion_matched_seed0: 10 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35]
+  P1 age+sex   UAR 45.17 → 45.65 (+0.47); called pathological 2/10
+  P1 cnn       UAR 57.63 → 57.73 (+0.10); called pathological 5/10
+  P1 envelope  UAR 60.59 → 61.14 (+0.54); called pathological 2/10
+  P1 full      UAR 60.28 → 60.73 (+0.45); called pathological 3/10
+  P1 source    UAR 59.81 → 60.09 (+0.27); called pathological 3/10
+fusion_matched_seed1: 10 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 39]
+  P1 age+sex   UAR 47.20 → 47.51 (+0.31); called pathological 2/10
+  P1 cnn       UAR 57.79 → 58.04 (+0.25); called pathological 2/10
+  P1 envelope  UAR 56.70 → 56.88 (+0.18); called pathological 4/10
+  P1 full      UAR 58.41 → 58.87 (+0.46); called pathological 1/10
+  P1 source    UAR 57.63 → 58.27 (+0.64); called pathological 2/10
+fusion_matched_seed2: 10 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 39]
+  P1 age+sex   UAR 43.15 → 43.16 (+0.01); called pathological 4/10
+  P1 cnn       UAR 58.26 → 58.41 (+0.16); called pathological 4/10
+  P1 envelope  UAR 59.19 → 59.64 (+0.45); called pathological 3/10
+  P1 full      UAR 58.26 → 58.65 (+0.39); called pathological 3/10
+  P1 source    UAR 59.35 → 59.72 (+0.38); called pathological 3/10
+fusion_seed0: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.43 → 80.75 (+0.32); called pathological 3/15
+  P1 cnn       UAR 70.28 → 70.55 (+0.27); called pathological 2/15
+  P1 envelope  UAR 69.40 → 69.60 (+0.19); called pathological 4/15
+  P1 full      UAR 71.14 → 71.37 (+0.22); called pathological 3/15
+  P1 source    UAR 68.01 → 68.31 (+0.30); called pathological 0/15
+  P5 cnn       UAR 70.77 → 71.02 (+0.25); called pathological 3/15
+  P5 envelope  UAR 69.72 → 69.97 (+0.25); called pathological 3/15
+  P5 full      UAR 71.12 → 71.35 (+0.23); called pathological 4/15
+  P5 source    UAR 67.94 → 68.24 (+0.31); called pathological 0/15
+fusion_seed1: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.47 → 80.79 (+0.32); called pathological 3/15
+  P1 cnn       UAR 70.19 → 70.44 (+0.25); called pathological 3/15
+  P1 envelope  UAR 69.60 → 69.85 (+0.24); called pathological 3/15
+  P1 full      UAR 70.54 → 70.78 (+0.24); called pathological 3/15
+  P1 source    UAR 67.79 → 68.09 (+0.30); called pathological 0/15
+  P5 cnn       UAR 70.76 → 71.03 (+0.27); called pathological 2/15
+  P5 envelope  UAR 67.70 → 67.93 (+0.23); called pathological 3/15
+  P5 full      UAR 71.38 → 71.62 (+0.24); called pathological 3/15
+  P5 source    UAR 68.16 → 68.47 (+0.31); called pathological 0/15
+fusion_seed2: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 81.25 → 81.57 (+0.33); called pathological 3/15
+  P1 cnn       UAR 69.62 → 69.91 (+0.29); called pathological 2/15
+  P1 envelope  UAR 68.83 → 69.04 (+0.20); called pathological 4/15
+  P1 full      UAR 69.62 → 69.91 (+0.29); called pathological 2/15
+  P1 source    UAR 67.71 → 68.00 (+0.30); called pathological 0/15
+  P5 cnn       UAR 71.49 → 71.74 (+0.24); called pathological 3/15
+  P5 envelope  UAR 67.45 → 67.68 (+0.23); called pathological 4/15
+  P5 full      UAR 70.54 → 70.81 (+0.27); called pathological 3/15
+  P5 source    UAR 67.97 → 68.28 (+0.31); called pathological 0/15
+fusion_sexbal_seed0: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.43 → 80.75 (+0.32); called pathological 3/15
+  P1 cnn       UAR 68.88 → 69.08 (+0.20); called pathological 5/15
+  P1 envelope  UAR 69.61 → 69.83 (+0.21); called pathological 4/15
+  P1 full      UAR 71.26 → 71.53 (+0.27); called pathological 2/15
+  P1 source    UAR 67.82 → 68.12 (+0.30); called pathological 0/15
+fusion_sexbal_seed1: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.47 → 80.79 (+0.32); called pathological 3/15
+  P1 cnn       UAR 70.09 → 70.35 (+0.25); called pathological 3/15
+  P1 envelope  UAR 69.50 → 69.72 (+0.21); called pathological 4/15
+  P1 full      UAR 69.95 → 70.15 (+0.20); called pathological 4/15
+  P1 source    UAR 68.29 → 68.58 (+0.30); called pathological 0/15
+fusion_sexbal_seed2: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 81.25 → 81.57 (+0.33); called pathological 3/15
+  P1 cnn       UAR 69.15 → 69.37 (+0.23); called pathological 3/15
+  P1 envelope  UAR 68.72 → 68.93 (+0.20); called pathological 4/15
+  P1 full      UAR 69.01 → 69.29 (+0.28); called pathological 2/15
+  P1 source    UAR 67.14 → 67.41 (+0.27); called pathological 1/15
+fusion_sizectrl_seed0: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.43 → 80.75 (+0.32); called pathological 3/15
+  P1 cnn       UAR 71.48 → 71.85 (+0.36); called pathological 1/15
+  P1 envelope  UAR 70.08 → 70.30 (+0.21); called pathological 4/15
+  P1 full      UAR 70.45 → 70.81 (+0.36); called pathological 0/15
+  P1 source    UAR 67.75 → 68.06 (+0.30); called pathological 0/15
+fusion_sizectrl_seed1: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 80.47 → 80.79 (+0.32); called pathological 3/15
+  P1 cnn       UAR 70.95 → 71.26 (+0.31); called pathological 2/15
+  P1 envelope  UAR 68.82 → 69.12 (+0.30); called pathological 2/15
+  P1 full      UAR 70.65 → 71.00 (+0.35); called pathological 0/15
+  P1 source    UAR 68.01 → 68.32 (+0.31); called pathological 0/15
+fusion_sizectrl_seed2: 15 such sessions, ages [20, 23, 23, 23, 23, 27, 28, 29, 31, 35, 35, 39, 41, 43, 61]
+  P1 age+sex   UAR 81.25 → 81.57 (+0.33); called pathological 3/15
+  P1 cnn       UAR 71.03 → 71.27 (+0.24); called pathological 4/15
+  P1 envelope  UAR 69.44 → 69.71 (+0.26); called pathological 3/15
+  P1 full      UAR 71.14 → 71.43 (+0.29); called pathological 2/15
+  P1 source    UAR 67.42 → 67.72 (+0.30); called pathological 0/15
+
+6. POST HOC (added after seeing results)
+6a. fusion_seed0: P5 − P1 change of the score (probability), mean [95 % speaker bootstrap]
+    exposed healthy recordings whose speaker also has a pathological recording: 16 of 27
+    cnn       path exposed +0.012 [-0.003, +0.024] n=456 | path not exp. +0.012 [+0.002, +0.021] n=898 | healthy exposed +0.016 [-0.034, +0.063] n=27 | healthy not exp. +0.005 [-0.006, +0.016] n=660
+              excess on exposed pathological: +0.000 [-0.015, +0.015] (recording bootstrap)
+    envelope  path exposed +0.039 [+0.026, +0.052] n=456 | path not exp. +0.020 [+0.012, +0.029] n=898 | healthy exposed +0.049 [+0.001, +0.098] n=27 | healthy not exp. -0.006 [-0.016, +0.003] n=660
+              excess on exposed pathological: +0.019 [+0.006, +0.034] (recording bootstrap)
+    source    path exposed +0.002 [-0.012, +0.017] n=456 | path not exp. +0.003 [-0.003, +0.008] n=898 | healthy exposed -0.004 [-0.037, +0.025] n=27 | healthy not exp. +0.010 [+0.005, +0.015] n=660
+              excess on exposed pathological: -0.001 [-0.011, +0.009] (recording bootstrap)
+    full      path exposed +0.070 [+0.053, +0.087] n=456 | path not exp. +0.052 [+0.040, +0.065] n=898 | healthy exposed +0.038 [-0.034, +0.095] n=27 | healthy not exp. +0.019 [+0.005, +0.033] n=660
+              excess on exposed pathological: +0.018 [-0.002, +0.038] (recording bootstrap)
+6a. fusion_seed1: P5 − P1 change of the score (probability), mean [95 % speaker bootstrap]
+    exposed healthy recordings whose speaker also has a pathological recording: 21 of 28
+    cnn       path exposed -0.011 [-0.026, +0.003] n=463 | path not exp. -0.021 [-0.029, -0.013] n=891 | healthy exposed +0.013 [-0.042, +0.075] n=28 | healthy not exp. -0.004 [-0.012, +0.004] n=659
+              excess on exposed pathological: +0.010 [-0.002, +0.023] (recording bootstrap)
+    envelope  path exposed -0.024 [-0.038, -0.007] n=463 | path not exp. -0.015 [-0.024, -0.006] n=891 | healthy exposed +0.016 [-0.022, +0.053] n=28 | healthy not exp. +0.022 [+0.013, +0.032] n=659
+              excess on exposed pathological: -0.008 [-0.024, +0.007] (recording bootstrap)
+    source    path exposed +0.014 [+0.007, +0.022] n=463 | path not exp. +0.007 [+0.002, +0.013] n=891 | healthy exposed +0.003 [-0.020, +0.025] n=28 | healthy not exp. -0.009 [-0.014, -0.004] n=659
+              excess on exposed pathological: +0.007 [-0.001, +0.016] (recording bootstrap)
+    full      path exposed +0.002 [-0.016, +0.022] n=463 | path not exp. +0.003 [-0.007, +0.016] n=891 | healthy exposed -0.039 [-0.095, +0.030] n=28 | healthy not exp. -0.004 [-0.018, +0.008] n=659
+              excess on exposed pathological: -0.001 [-0.021, +0.017] (recording bootstrap)
+6a. fusion_seed2: P5 − P1 change of the score (probability), mean [95 % speaker bootstrap]
+    exposed healthy recordings whose speaker also has a pathological recording: 15 of 24
+    cnn       path exposed -0.008 [-0.025, +0.008] n=469 | path not exp. -0.017 [-0.027, -0.008] n=885 | healthy exposed -0.037 [-0.092, +0.024] n=24 | healthy not exp. -0.014 [-0.025, -0.004] n=663
+              excess on exposed pathological: +0.010 [-0.005, +0.025] (recording bootstrap)
+    envelope  path exposed +0.027 [+0.011, +0.044] n=469 | path not exp. +0.035 [+0.022, +0.048] n=885 | healthy exposed +0.100 [+0.023, +0.196] n=24 | healthy not exp. +0.026 [+0.013, +0.039] n=663
+              excess on exposed pathological: -0.007 [-0.027, +0.011] (recording bootstrap)
+    source    path exposed -0.002 [-0.011, +0.006] n=469 | path not exp. -0.003 [-0.009, +0.002] n=885 | healthy exposed +0.010 [-0.020, +0.038] n=24 | healthy not exp. +0.017 [+0.012, +0.022] n=663
+              excess on exposed pathological: +0.001 [-0.008, +0.009] (recording bootstrap)
+    full      path exposed +0.012 [-0.005, +0.028] n=469 | path not exp. +0.010 [-0.001, +0.021] n=885 | healthy exposed -0.022 [-0.091, +0.071] n=24 | healthy not exp. +0.004 [-0.009, +0.016] n=663
+              excess on exposed pathological: +0.002 [-0.017, +0.020] (recording bootstrap)
+6b. fusion_seed0 P1 by age band: sens / spec (n path / n healthy)
+     0– 29 ( 162/499): age+sex    0/ 100  cnn   33/  83  envelope   30/  81  full   27/  86  source   28/  82
+    30– 44 ( 299/121): age+sex   49/  65  cnn   51/  73  envelope   48/  74  full   47/  81  source   41/  84
+    45– 59 ( 442/ 42): age+sex  100/   0  cnn   68/  64  envelope   65/  62  full   64/  60  source   60/  81
+    60–119 ( 451/ 25): age+sex  100/   0  cnn   72/  56  envelope   77/  56  full   76/  52  source   67/  60
+6c. Gesangsstimme-only called pathological vs sensitivity on other patients aged 20–43 (n=402): age+sex 3/15 vs 32 %  cnn 2/15 vs 48 %  envelope 4/15 vs 44 %  full 3/15 vs 42 %  source 0/15 vs 38 %
+6b. fusion_seed1 P1 by age band: sens / spec (n path / n healthy)
+     0– 29 ( 162/499): age+sex    0/ 100  cnn   39/  80  envelope   35/  79  full   31/  82  source   28/  83
+    30– 44 ( 299/121): age+sex   48/  66  cnn   52/  70  envelope   53/  73  full   48/  74  source   41/  82
+    45– 59 ( 442/ 42): age+sex  100/   0  cnn   69/  60  envelope   68/  64  full   69/  67  source   59/  81
+    60–119 ( 451/ 25): age+sex  100/   0  cnn   76/  52  envelope   76/  56  full   78/  52  source   68/  52
+6c. Gesangsstimme-only called pathological vs sensitivity on other patients aged 20–43 (n=402): age+sex 3/15 vs 32 %  cnn 3/15 vs 50 %  envelope 3/15 vs 49 %  full 3/15 vs 45 %  source 0/15 vs 38 %
+6b. fusion_seed2 P1 by age band: sens / spec (n path / n healthy)
+     0– 29 ( 162/499): age+sex    0/ 100  cnn   40/  77  envelope   30/  77  full   34/  77  source   28/  84
+    30– 44 ( 299/121): age+sex   56/  65  cnn   55/  74  envelope   51/  74  full   52/  74  source   40/  80
+    45– 59 ( 442/ 42): age+sex  100/   0  cnn   71/  55  envelope   69/  64  full   73/  55  source   57/  83
+    60–119 ( 451/ 25): age+sex  100/   0  cnn   75/  56  envelope   77/  48  full   78/  40  source   66/  64
+6c. Gesangsstimme-only called pathological vs sensitivity on other patients aged 20–43 (n=402): age+sex 3/15 vs 38 %  cnn 2/15 vs 52 %  envelope 4/15 vs 46 %  full 2/15 vs 49 %  source 0/15 vs 37 %
+6d. fusion_matched_seed0: pathological mix all vs P6 (%): Rekurrensparese 15/10, Hyperfunktionelle Dysphonie 11/16, Laryngitis 6/8, Funktionelle Dysphonie 6/5, Dysphonie 5/7, multiple 19/17, other 39/37
+    cnn       P6 sens 56.1, reweighted to all-data mix 55.9 | same 642 recordings: P6-trained UAR 57.63, P1-trained UAR 59.97
+    envelope  P6 sens 53.9, reweighted to all-data mix 54.7 | same 642 recordings: P6-trained UAR 60.59, P1-trained UAR 59.03
+    full      P6 sens 57.9, reweighted to all-data mix 58.7 | same 642 recordings: P6-trained UAR 60.28, P1-trained UAR 59.66
+    source    P6 sens 47.0, reweighted to all-data mix 47.8 | same 642 recordings: P6-trained UAR 59.81, P1-trained UAR 58.88
+6d. fusion_matched_seed1: pathological mix all vs P6 (%): Rekurrensparese 15/9, Hyperfunktionelle Dysphonie 11/15, Laryngitis 6/7, Funktionelle Dysphonie 6/7, Dysphonie 5/6, multiple 19/17, other 39/38
+    cnn       P6 sens 35.8, reweighted to all-data mix 37.8 | same 642 recordings: P6-trained UAR 57.79, P1-trained UAR 58.41
+    envelope  P6 sens 51.1, reweighted to all-data mix 52.2 | same 642 recordings: P6-trained UAR 56.70, P1-trained UAR 57.79
+    full      P6 sens 38.3, reweighted to all-data mix 40.6 | same 642 recordings: P6-trained UAR 58.41, P1-trained UAR 57.63
+    source    P6 sens 59.5, reweighted to all-data mix 60.2 | same 642 recordings: P6-trained UAR 57.63, P1-trained UAR 57.48
+6d. fusion_matched_seed2: pathological mix all vs P6 (%): Rekurrensparese 15/8, Hyperfunktionelle Dysphonie 11/17, Laryngitis 6/7, Funktionelle Dysphonie 6/7, Dysphonie 5/7, multiple 19/18, other 39/36
+    cnn       P6 sens 49.8, reweighted to all-data mix 51.1 | same 642 recordings: P6-trained UAR 58.26, P1-trained UAR 61.37
+    envelope  P6 sens 57.9, reweighted to all-data mix 59.6 | same 642 recordings: P6-trained UAR 59.19, P1-trained UAR 58.26
+    full      P6 sens 54.5, reweighted to all-data mix 56.2 | same 642 recordings: P6-trained UAR 58.26, P1-trained UAR 59.19
+    source    P6 sens 53.6, reweighted to all-data mix 54.6 | same 642 recordings: P6-trained UAR 59.35, P1-trained UAR 60.59
+
+7. POST HOC: P2 level-normalized minus unnormalized, per seed (AUC / UAR points)
+  seed 0: cnn +0.5/-0.2  envelope +1.8/-0.3  full +1.2/-0.4  gmm16 -3.9/-0.8  gmm +1.3/-0.7  source +0.0/+0.0
+  seed 1: cnn +1.6/-3.7  envelope +4.7/+2.9  full -0.6/+0.0  gmm16 -5.6/-1.7  gmm +1.1/-1.4  source +0.0/+0.0
+  seed 2: cnn -0.4/-2.5  envelope +5.4/+1.8  full +1.5/+5.3  gmm16 +4.5/-4.6  gmm +1.5/-1.4  source +0.0/+0.0
+
+8. Full fusion − GMM baseline, UAR points [95 % speaker bootstrap]
+  baseline_matched_seed0   P1: +1.09 [-3.52, +5.64]
+  baseline_matched_seed1   P1: +0.78 [-3.55, +5.42]
+  baseline_matched_seed2   P1: +1.09 [-2.99, +5.57]
+  baseline_seed0           P1: +1.72 [-0.34, +3.92]
+  baseline_seed0           P5: +1.45 [-0.95, +3.55]
+  baseline_seed1           P1: +2.29 [+0.08, +4.51]
+  baseline_seed1           P5: +2.18 [-0.19, +4.40]
+  baseline_seed2           P1: +0.78 [-1.44, +2.91]
+  baseline_seed2           P5: +0.59 [-1.57, +2.61]
