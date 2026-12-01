@@ -86,8 +86,10 @@ docs/proposal/           proposal (LaTeX source, figure, PDF)
 The healthy SVD speakers are much younger than the pathological ones: median age 22
 (IQR 20–31) against 52 (IQR 38–62). A classifier that sees only age and sex therefore
 separates the classes well on the P1 folds, so a P1 score alone does not show that a model
-detects pathology from the voice. Estevez et al. (preprint, arXiv:2504.08997, 2025, p. 16) report the
-same effect on SVD phrases: a random forest on age range and gender alone reaches 83 % UAR.
+detects pathology from the voice. Estevez et al. (Journal of Voice, 2025,
+doi:10.1016/j.jvoice.2025.11.037; page and table numbers below are from the arXiv version
+2504.08997v1) report the same effect on SVD phrases: a random forest on age range and gender
+alone reaches 83 % accuracy and a pooled UAR of 0.80 (Table 2; the text on p. 16 gives 83 % for both).
 P6 removes this shortcut: on the matched subset the age+sex classifier scores at or below
 chance (about 45 % UAR over three seeds), and every model is compared with it on the same folds.
 Matching also changes the patient group: the matched pathological recordings are younger

@@ -26,7 +26,7 @@ the seed sd understates it); on P2 about ±4 (57 healthy VOICED recordings).
 ## Reading
 
 - P1: the audio models reach about 70 % UAR, the level of Huckvale & Buciuleac, but a model
-  that sees only age and sex reaches 80.7 %. Estevez et al. (arXiv:2504.08997) report the same
+  that sees only age and sex reaches 80.7 %. Estevez et al. (J. Voice 2025, arXiv:2504.08997) report the same
   for SVD phrases.
 - Proposed vs baseline (Sec. 8 of the analysis, speaker-bootstrap 95 % interval): full fusion −
   GMM on P1 is +1.7 [−0.3, +3.9], +2.3 [+0.1, +4.5] and +0.8 [−1.4, +2.9] for seeds 0–2; on P6

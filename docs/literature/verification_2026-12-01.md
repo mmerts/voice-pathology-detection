@@ -1,0 +1,30 @@
+# Literature check, 1 Dec 2026
+
+Checked against the Consensus Deep report (`consensus_deep.md`, `consensus_deep.pdf`).
+
+## Gap-matrix cells that the gap table called "not found"
+
+| Cell | Papers in the cell | Relevant to our finding? |
+|---|---|---|
+| Matched cohorts × SVD (2) | Huckvale & Buciuleac 2021; Kafentzis 2026 "Separating Voice from Age in COPD Screening" | No. Neither matches healthy and pathological SVD speakers. COPD is not a voice disorder. |
+| Matched cohorts × VOICED (1) | Shukla 2026 (Bridge2AI, Parkinson) | No. Different data set and task. Useful as a parallel. |
+| Cross-database × VOICED (3) | Shukla 2026; Gupta 2026 "Data-driven refinements for voice disorder classification"; Verde et al. 2019 "Dysphonia Detection Index (DDI)", IEEE Access 7:55689, doi:10.1109/ACCESS.2019.2913444 | **Verde 2019, full text read (IEEE Xplore, open access):** not a rival for (c). It pools MEEI + SVD (685 + 685) + VOICED (all 208) into one set of 2003 /a/ recordings and also tests each database on its own, both with random 70/30 splits. There is no train-on-one, test-on-another experiment. Age and gender are **inputs** to the DDI model ("physiological information about user have been used, such as gender and age"). The paper reports the age gap (SVD healthy 27.6 ± 12 vs pathological 50.1 ± 15.2 years) but does not control for it, and it has no audio-only or metadata-only baseline. Its SVD accuracy (~80 %) may therefore partly reflect age. This supports our argument and is worth citing. Gupta 2026 was not read. |
+| Leakage tests × SVD (4) | Vrba 2025 (Reproducible ML…); Turkoglu 2026 "Acoustic Feature-Based Laryngeal Voice Disorder Classification"; **Vrba 2026 "Feature scaling induced data leakage quantification in machine learning-based voice pathology detection" (Applied Soft Computing)**; Kafentzis 2026 | Judging by its title only (full text not read; abstract hidden on Consensus), Vrba 2026 is about leakage from feature scaling, not speaker leakage. If so, it differs from our P5, but it should be cited and the difference stated. Turkoglu 2026 was not read. |
+
+## Metadata (Crossref, 1 Dec 2026)
+
+- Estevez, Bonomi, Ribas, Ortega, Ferrer, "Beyond Global Metrics …", **Journal of Voice, Dec 2025**, doi:10.1016/j.jvoice.2025.11.037. It is published, not only an arXiv preprint.
+- Shukla, Naliyatthaliyazchayil, Gichoya, Purkayastha, JMIR 28:e95609, 20 Aug 2026, doi:10.2196/95609.
+- Gómez-García, Moro-Velázquez, Godino-Llorente, BSPC 48 (Feb 2019; online 2018), doi:10.1016/j.bspc.2018.09.003.
+- Tirronen, Kadiri, Alku, IEEE OJSP 4 (2023), doi:10.1109/ojsp.2023.3242862.
+
+## Content checked in full text
+
+- **Shukla 2026** (jmir.org; abstract and result snippets only, cut at about 100 characters). The full-cohort claim is confirmed: age alone was statistically indistinguishable from the audio spectrogram transformer (PD AUC 0.875 vs 0.843). One snippet gives an age-restricted AUC of 0.787, and the earlier Consensus pro report gave 0.726 (US-only, 60–80), so neither should be quoted as "the" restricted result. The matching results were not seen.
+- **Zhang et al. 2022** (Applied Sciences 12:8129, full text). This is a **3-class** task (healthy / neuromuscular / structural) across MEEI, SVD and HUPA. Six transfer directions; JSTL accuracy is 52.03 % (M→S) to 65.83 % (M→H). Sex is mentioned only as a source of variability, not controlled. Confirmed. It is not a binary healthy-vs-pathological task, so it is not directly comparable to our P2.
+
+## Not verified (content)
+
+- **Gómez-García 2018/2019**: Consensus claims SVD-trained cross-dataset AUC 0.75–0.94 and /a/ above 0.82. ScienceDirect asked for a captcha, so this was not read. It must be read before P2 is discussed.
+- **Tirronen 2023** baseline numbers (MFCC 72.01 %, SSL 75.65 %): not read.
+- Gupta 2026, Verde 2019, Turkoglu 2026, Vrba 2026: not read.
