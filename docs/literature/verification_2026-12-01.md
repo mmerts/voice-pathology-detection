@@ -40,14 +40,25 @@ Checked against the Consensus Deep report (`consensus_deep.md`, `consensus_deep.
   "patient-based training-test separation … to prevent data leakage". It does not measure how
   much leakage inflates scores, so it is not a rival for (f).
 - **Vrba, Steinbach, Jirsa, Homma 2026**, Applied Soft Computing 199:115349,
-  doi:10.1016/j.asoc.2026.115349 (CC BY, open access). It was not read: ScienceDirect asks for a
-  captcha, and Crossref and Semantic Scholar give no abstract. Judging by the title, it is
-  scaler leakage. Our pipeline fits all standardization statistics on training data only (code
+  doi:10.1016/j.asoc.2026.115349 (CC BY, open access). The highlights, abstract and parts of the
+  text were read after the user cleared the captcha. The paper is about **scaler leakage** (scaling
+  fitted on all data before splitting), not speaker leakage. It runs 1000 repetitions per setting
+  on VOICED and SVD. The leakage effect ranges from −0.14 to +0.14 UAR points on SVD and from −8.3
+  to +7.8 on VOICED, with "no consistent substantial bias". Their feature set includes sex and age
+  as inputs. It is not a rival for (f), which is about speaker leakage. Cite it as the
+  scaling-leakage counterpart. Our pipeline fits all standardization statistics on training data only (code
   read on 1 Dec: run_baseline outer and inner folds, run_fusion fitting part, run_cross and
   run_cross_levelnorm SVD only; run_sexbal and the feature cache not checked).
 
 ## Not verified (content)
 
-- **Gómez-García 2018/2019**: Consensus claims SVD-trained cross-dataset AUC 0.75–0.94 and /a/ above 0.82. ScienceDirect asked for a captcha, so this was not read. It must be read before P2 is discussed.
+- **Gómez-García 2018/2019**: only the abstract was read (ScienceDirect, after the captcha; no
+  full-text access). Abstract: "for the experiments carried out using the Saarbrüecken voice
+  dataset, the area under the ROC curve of the system reached 0.88 in an intra-dataset setting
+  and ranged from 0.82 to 0.94 in cross-dataset scenarios". Their final system combines several
+  speech tasks hierarchically and uses speaker-recognition methods (UBM). The abstract does not
+  name the target corpora; Consensus said GMar, HUPA, ATIC and DN, which is unverified, and
+  VOICED is not mentioned. Sex is studied as a variability factor; age is not mentioned. The
+  full text is still needed before P2 is contrasted with it.
 - **Tirronen 2023** baseline numbers (MFCC 72.01 %, SSL 75.65 %): not read.
 - Gupta 2026, Verde 2019, Turkoglu 2026, Vrba 2026: not read.
