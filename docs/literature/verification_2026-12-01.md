@@ -23,6 +23,29 @@ Checked against the Consensus Deep report (`consensus_deep.md`, `consensus_deep.
 - **Shukla 2026** (jmir.org; abstract and result snippets only, cut at about 100 characters). The full-cohort claim is confirmed: age alone was statistically indistinguishable from the audio spectrogram transformer (PD AUC 0.875 vs 0.843). One snippet gives an age-restricted AUC of 0.787, and the earlier Consensus pro report gave 0.726 (US-only, 60–80), so neither should be quoted as "the" restricted result. The matching results were not seen.
 - **Zhang et al. 2022** (Applied Sciences 12:8129, full text). This is a **3-class** task (healthy / neuromuscular / structural) across MEEI, SVD and HUPA. Six transfer directions; JSTL accuracy is 52.03 % (M→S) to 65.83 % (M→H). Sex is mentioned only as a source of variability, not controlled. Confirmed. It is not a binary healthy-vs-pathological task, so it is not directly comparable to our P2.
 
+## Second round (1 Dec 2026)
+
+- **Gupta, Madill, Jin et al. 2026**, "Data-driven refinements for voice disorder classification:
+  improving accuracy and generalisability", Frontiers in Digital Health, doi:10.3389/fdgth.2026.1800552.
+  Full text read (frontiersin.org). **This is partial prior art for (c).** They train only on SVD,
+  with speaker-disjoint splits, and test on MEEI, Uncommon Voice, VOICED and AVFAD. Binary
+  detection on VOICED is near chance for wav2vec, UniSpeech-SAT and MFCC models: "VOICED … exhibited
+  complete mode collapse in our models, with nearly all samples misclassified as normal".
+  Models trained on /a/ do better on VOICED than models trained on phrases. There is no age/sex
+  baseline and no age/sex control (no mention of age or demographics found in the text). So
+  "audio models trained on SVD do poorly on VOICED" is already published. Our new part is
+  narrower: age+sex alone (67.6 % UAR) beats every audio model on SVD→VOICED.
+- **Türkoğlu & Özseven 2026**, AICCONF (IEEE), doi:10.1109/AICCONF69182.2026.11600676. Abstract
+  read. A 3-class task on SVD (healthy, recurrent nerve paresis, vocal fold polyp) with a
+  "patient-based training-test separation … to prevent data leakage". It does not measure how
+  much leakage inflates scores, so it is not a rival for (f).
+- **Vrba, Steinbach, Jirsa, Homma 2026**, Applied Soft Computing 199:115349,
+  doi:10.1016/j.asoc.2026.115349 (CC BY, open access). It was not read: ScienceDirect asks for a
+  captcha, and Crossref and Semantic Scholar give no abstract. Judging by the title, it is
+  scaler leakage. Our pipeline fits all standardization statistics on training data only (code
+  read on 1 Dec: run_baseline outer and inner folds, run_fusion fitting part, run_cross and
+  run_cross_levelnorm SVD only; run_sexbal and the feature cache not checked).
+
 ## Not verified (content)
 
 - **Gómez-García 2018/2019**: Consensus claims SVD-trained cross-dataset AUC 0.75–0.94 and /a/ above 0.82. ScienceDirect asked for a captcha, so this was not read. It must be read before P2 is discussed.
