@@ -58,7 +58,21 @@ Checked against the Consensus Deep report (`consensus_deep.md`, `consensus_deep.
   and ranged from 0.82 to 0.94 in cross-dataset scenarios". Their final system combines several
   speech tasks hierarchically and uses speaker-recognition methods (UBM). The abstract does not
   name the target corpora; Consensus said GMar, HUPA, ATIC and DN, which is unverified, and
-  VOICED is not mentioned. Sex is studied as a variability factor; age is not mentioned. The
-  full text is still needed before P2 is contrasted with it.
+  VOICED is not mentioned. Sex is studied as a variability factor; age is not mentioned.
+  **Full text read later on 1 Dec** (ScienceDirect, TED University access):
+  - SVD subset: 1538 recordings (568 normophonic, 970 pathological), ages 16–69. Recordings
+    "with a low dynamic range or interferences" were removed.
+  - Cross-dataset (Sec. 3.4.2): trained on SVD, tested on GMar (/a/, /i/, /u/), HUPA (/a/),
+    ATIC (/a/) and DN (/a/). "AUC varying between 0.75 to 0.94. When the vowel /a/ is
+    considered AUC is always superior to 0.82." VOICED is **not** among the target sets.
+  - Age: shown only as histograms (Fig. 1). No age control and no demographic baseline.
+    In ATIC the pathological voices come from ENT services, while the normophonic speakers
+    are "teachers and students recruited at Málaga University". The recording sites differ,
+    and probably the ages too, so the high cross-dataset AUC may partly reflect that.
+  - Sex (Experiment 2): sex-dependent models gain only a little on SVD (AUC 0.78 vs 0.77).
+    This matches our P3, where sex-balanced training did not help.
+  - Consequence for P2: their 0.82–0.94 is not comparable with our SVD→VOICED AUC of 59–65.
+    The target corpora, the SVD subset (filtered) and the system (hierarchical, several speech
+    tasks, UBM) all differ. Gupta 2026 (SVD→VOICED near chance) is the closer comparison.
 - **Tirronen 2023** baseline numbers (MFCC 72.01 %, SSL 75.65 %): not read.
 - Gupta 2026, Verde 2019, Turkoglu 2026, Vrba 2026: not read.
