@@ -62,6 +62,19 @@ the seed sd understates it); on P2 about ±4 (57 healthy VOICED recordings).
   all three seeds (+1.8, +4.7, +5.4), the other models change in both directions. The
   absolute log-mel offset between VOICED and SVD falls from 0.72 to 0.52 log units but does
   not disappear, so most of it is not a gain difference.
+- Estevez groups (post hoc, `scripts/estevez_groups.py`, output `docs/estevez_groups.txt`): P1
+  scores split into the six age × sex groups of Estevez et al. (14–30, 31–55, 56+; 10 recordings
+  under 14 left out). As in their phrase data, pooled scores hide much weaker group-level
+  performance: UAR averaged over the six groups is 59.7–61.8 % for the audio models (pooled
+  68–71 %) and 53.1 % for age+sex (pooled 81.0 %). UAR is misleading inside groups because a
+  global threshold gives one decision to most of a group, so AUC is the better measure here.
+  Group-average AUC is 65–68 for the audio models and 62.5 for age+sex. Wide age bins do not
+  remove the age signal: in young women (363 healthy, 104 pathological) age+sex has AUC 74.1
+  [67.1, 80.1] (seed 0, speaker bootstrap) and is above full fusion by 10.8 [3.4, 18.1] points.
+  Full fusion is clearly ahead only in the older groups (+18.5 [0.2, 37.5] in older women,
+  +14.8 [−0.2, 30.5] in older men), which have only 19 and 16 healthy recordings. This supports
+  matching within 5-year bins in P6 rather than broad age groups. The numbers are not directly
+  comparable with Estevez et al. (phrases, HuBERT, speakers not recordings, threshold 0.68).
 - P3: per sex (P1), full fusion scores 71.2 ± 1.6 (men) and 69.4 ± 0.2 (women). Sex-balanced
   training against a size-matched random subset changes full fusion by −1.2 (men) and 0.0
   (women) on average; the other cells move in both directions. Balancing does not help.
