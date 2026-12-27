@@ -33,7 +33,7 @@ Nodules, polyps, laryngitis and vocal-fold paralysis disturb the vibration of th
 
 Many systems have been trained on the public Saarbr\"ucken Voice Database (SVD)~\cite{svd,puetzer2008}. Huckvale and Buciuleac~\cite{huckvale2021} re-implemented published systems under one protocol and found that the large differences between them mostly vanished: with all pathologies and the vowel /a/, UAR was 68--69\,\%. A second problem is what such a score measures. Estevez \emph{et al.}~\cite{estevez2025} showed on SVD phrases that a classifier given only age range and gender performs almost as well as a system based on speech. Gupta \emph{et al.}~\cite{gupta2026} trained on SVD and found detection on the VOICED database close to chance.
 
-This project builds a hybrid of classical speech analysis and a small neural network, compares it with a GMM baseline, and asks how much of its score comes from the voice. The proposal posed three questions, and a fourth was added when the age difference in SVD became visible:
+This paper builds a hybrid of classical speech analysis and a small neural network, compares it with a GMM baseline, and asks how much of its score comes from the voice. Three questions were set in advance, and the fourth was added when the age difference in SVD became visible:
 \begin{itemize}
 \item \textit{Q1.} Does the fused model beat an MFCC--GMM classifier when no speaker is in both training and test?
 \item \textit{Q2.} Which input loses least when a model trained on SVD is applied to another database?
@@ -50,7 +50,7 @@ Table~\ref{tab:data} lists the three main databases; a fourth, PVQD, is used onl
 
 \textbf{VOICED}~\cite{voiced2018} contains 208 recordings of a 5\,s /a/ at 8\,kHz from Italian speakers (ODC-By licence). It is used only for testing.
 
-\textbf{AVFAD}~\cite{avfad2017} is a Portuguese database, available on request. Its healthy speakers were matched to the patients by sex and 5-year age band. All speakers from one of the two recording sites are healthy, so the site alone reveals the label. Only the other site, a hospital (HSA), is used here. It serves as a second, supplementary external test that was not part of the proposal.
+\textbf{AVFAD}~\cite{avfad2017} is a Portuguese database, available on request. Its healthy speakers were matched to the patients by sex and 5-year age band. All speakers from one of the two recording sites are healthy, so the site alone reveals the label. Only the other site, a hospital (HSA), is used here. It serves as a second, supplementary external test that was added later.
 
 \begin{table}[t]
 \caption{Databases after selection}
@@ -74,7 +74,7 @@ Fig.~\ref{fig:pipeline} shows the system. All signal-analysis blocks were writte
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_pipeline.png}
-\caption{Pipeline. Blue: classical analysis implemented in NumPy without feature-extraction libraries, with lecture numbers. Orange: trained models.}
+\caption{Pipeline. Blue: classical analysis implemented in NumPy without feature-extraction libraries. Orange: trained models.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -122,7 +122,7 @@ A logistic regression on age, sex and their product is trained and tested on the
 \item \textit{External (Q2, Q4).} Models are trained on all 1460 SVD speakers at 8\,kHz and applied to VOICED and AVFAD without any adaptation.
 \end{itemize}
 
-Every experiment is run with three seeds, which change the folds, the network initialization and the matched subset. Features are standardized with training data only, and nothing is tuned on the external sets. The primary measure is UAR, the mean of sensitivity and specificity. AUC is reported as well, because it does not depend on the decision threshold. Both are computed from the pooled scores of the five test folds, and results are means over the seeds. The 95\,\% intervals come from 2000 class-stratified bootstrap draws of the test speakers, and two models are always compared on the same draws. For five voice models compared with the control on one database, the Bonferroni threshold is $p<0.01$.
+Every experiment is run with three seeds, which change the folds, the network initialization and the matched subset. Features are standardized with training data only, and nothing is tuned on the external sets. The primary measure is UAR, the mean of sensitivity and specificity. AUC is reported as well, because it does not depend on the decision threshold. Both are computed from the pooled scores of the five test folds, and results are means over the seeds. The 95\,\% intervals come from 2000 class-stratified bootstrap draws of the test speakers, and two models are always compared on the same draws. These paired intervals replace the tests on fold scores that were first planned, because five folds are too few. For five voice models compared with the control on one database, the Bonferroni threshold is $p<0.01$.
 
 \section{Results}
 Table~\ref{tab:main} gives the main results and Fig.~\ref{fig:auc} the AUC with its uncertainty.
@@ -167,7 +167,7 @@ After matching, age alone no longer separates the classes (AUC 51\,\%), and ever
 The smaller training set does not explain the drop. When the neural models trained on all SVD speakers are scored only on the matched speakers, their AUC is also 62--64\,\%. Matching does change the patient group, which becomes younger, and this may contribute. When the recording period is matched too (364 speakers), the neural models stay at 59--63\,\%, while the GMM drops to 55.5\,\%.
 
 \subsection{External Databases (Q2)}
-On VOICED all voice models lose 12--16 AUC points. The proposal expected the source features to suffer least; the data do not support this. The CNN is best with an AUC of 65.0\,\% and the source MLP is last with 59.1\,\%, but the intervals overlap widely.
+On VOICED all voice models lose 12--16 AUC points. The source features were expected to suffer least; the data do not support this. The CNN is best with an AUC of 65.0\,\% and the source MLP is last with 59.1\,\%, but the intervals overlap widely.
 
 No voice model is better than the control, which transfers with an AUC of 71.1\,\%. The differences in AUC run from $-6.1$ points (CNN, $[-16.5, 3.5]$) to $-11.9$ points (source, $[-21.6, -2.1]$, $p=0.018$). None passes the corrected threshold, so the correct reading is that the voice models are not shown to beat age and sex, not that they are proven worse.
 
@@ -182,11 +182,9 @@ Full fusion reaches a UAR of 71.3\,\% for women and 69.8\,\% for men; for the CN
 The Perceptual Voice Qualities Database (PVQD)~\cite{pvqd} was tried as a third external set, with rules written down before any voice model was scored. Only one of its recording sites has both healthy and pathological speakers, which leaves 16 and 23 adults; six more healthy and one more pathological speaker were excluded because no steady /a/ was found. ``Healthy'' here only means that the speaker reported no voice complaint. The control reaches an AUC of 73.5\,\% and the voice models range from 46.6 (GMM) to 84.7\,\% (CNN). No difference from the control passes the corrected threshold (CNN: $+11.2$ points, $[-9.6, 32.1]$). These patients also have no named diagnosis. The set is too small to decide anything, and the result is given only because the test was planned.
 
 \section{Discussion and Limitations}
-Under the usual protocol this project would report that a hybrid model beats its baseline and matches published results. That is true, but it is not evidence of a useful screening tool. The healthy speakers of SVD are mostly young adults and the patients mostly middle-aged, and a voice carries age. The voice models separate the classes well only on unmatched SVD, the set on which age separates them best. On the age-matched sets they are 8--15 AUC points above chance. This agrees with Estevez \emph{et al.}~\cite{estevez2025}. Chuang~\cite{chuang2026}, published while this project was under way, independently reports the age effect in SVD and the site effect in AVFAD.
+Under the usual protocol this paper would report that a hybrid model beats its baseline and matches published results. That is true, but it is not evidence of a useful screening tool. The healthy speakers of SVD are mostly young adults and the patients mostly middle-aged, and a voice carries age. The voice models separate the classes well only on unmatched SVD, the set on which age separates them best. On the age-matched sets they are 8--15 AUC points above chance. This agrees with Estevez \emph{et al.}~\cite{estevez2025}. Chuang~\cite{chuang2026}, published while this work was under way, independently reports the age effect in SVD and the site effect in AVFAD.
 
-Several limits apply. The matched subset and the external sets are small; VOICED has 57 healthy speakers. The bootstrap covers the choice of test speakers but not all variation from retraining. The matched experiment and the control were added after the age gap was noticed, not planned in the proposal. A later check of the diagnosis notes found at least six recordings made after treatment that the selection rules had missed; excluding all 48 speakers whose notes mention treatment, surgery or similar events from scoring changes no AUC by more than 0.7 points. Only one vowel is used, and large pretrained speech models were not tested. A single label for all pathologies also hides differences between them.
-
-Three things changed from the proposal: paired bootstrap intervals replaced tests on fold scores, because five folds are too few; training ran on a local CPU instead of Colab; and VOICED contains 57 healthy and 151 pathological recordings, not 58 and 150.
+Several limits apply. The matched subset and the external sets are small; VOICED has 57 healthy speakers. The bootstrap covers the choice of test speakers but not all variation from retraining. The matched experiment and the control were added after the age gap was noticed, not planned in advance. A later check of the diagnosis notes found at least six recordings made after treatment that the selection rules had missed; excluding all 48 speakers whose notes mention treatment, surgery or similar events from scoring changes no AUC by more than 0.7 points. Only one vowel is used, and large pretrained speech models were not tested. A single label for all pathologies also hides differences between them.
 
 \section{Conclusion}
 A small CNN fused with MFCC, LPC and perturbation features detects voice pathology in SVD better than an MFCC--GMM baseline (70.7 against 67.9\,\% UAR), and the spectrogram branch provides the gain. The same test gives 81.4\,\% to a model that knows only age and sex. With matched speakers the AUC falls to 60--65\,\%, and on a second database no voice model beats that control. Future work should use age-matched data, report an age-and-sex control next to every result, and calibrate the decision threshold for each recording setup.
