@@ -31,3 +31,7 @@ runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local run state
+experiments/STATE.json
+experiments/STOP

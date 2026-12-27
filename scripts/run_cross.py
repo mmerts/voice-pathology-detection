@@ -66,6 +66,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=config.SEED)
     ap.add_argument("--components", type=int, default=16)
+    ap.add_argument("--svd-clean", action="store_true",
+                    help="train on the cleaned SVD set (docs/svd_cleaning.md); writes cross_clean_seed*.npz")
     args = ap.parse_args()
 
     S = svd.build_index(str(ROOT / "data"))
@@ -74,6 +76,11 @@ def main():
           f"({sum(r['label'] == 0 for r in V)} healthy)")
     ms, fs_, es, ss = features([lambda p=r["path"]: svd_8k(p) for r in S], "svd")
     mv, fv, ev, sv = features([lambda p=r["path"]: voiced.load(p) for r in V], "voiced")
+    if args.svd_clean:                       # features stay cached on the full index
+        keep = svd.clean_positions(S)
+        S = [S[i] for i in keep]
+        ms, fs_, es, ss = [ms[i] for i in keep], [fs_[i] for i in keep], es[keep], ss[keep]
+        print(f"cleaned SVD: {len(S)} recordings")
 
     y = np.array([r["label"] for r in S] + [r["label"] for r in V])
     spk = np.array([r["speaker_id"] for r in S] + [-1 - i for i in range(len(V))])
@@ -107,7 +114,7 @@ def main():
         pred, out[f"{v}_score"] = (prob >= 0.5).astype(int), prob
         print(f"P2 {v:9s} UAR {100 * E.uar(yv, pred):.2f} %  sens {100 * E.sensitivity(yv, pred):.1f} "
               f"spec {100 * E.specificity(yv, pred):.1f}  AUC {100 * E.roc_auc(yv, prob):.1f} %", flush=True)
-        np.savez(ROOT / "runs" / f"cross_seed{args.seed}.npz", **out)
+        np.savez(ROOT / "runs" / f"cross{'_clean' if args.svd_clean else ''}_seed{args.seed}.npz", **out)
 
 
 if __name__ == "__main__":

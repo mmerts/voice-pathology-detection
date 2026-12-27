@@ -25,9 +25,9 @@ from torch import nn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_baseline import load_16k, save_meta, score_path  # noqa: E402
+from run_baseline import add_clean_args, load_16k, save_meta, score_path, subset_positions  # noqa: E402
 from vpd import config  # noqa: E402
-from vpd.data.splits import age_sex_matched, record_folds, speaker_folds  # noqa: E402
+from vpd.data.splits import record_folds, speaker_folds  # noqa: E402
 from vpd.data.svd import build_index  # noqa: E402
 from vpd.eval import metrics as E  # noqa: E402
 from vpd.features.recording import ENVELOPE, SOURCE, handcrafted, log_mel  # noqa: E402
@@ -149,6 +149,7 @@ def main():
                     help="seed for the folds, the matched subset and the models")
     ap.add_argument("--matched", action="store_true",
                     help="use the age- and sex-matched subset (P6) instead of all recordings")
+    add_clean_args(ap)
     args = ap.parse_args()
     torch.set_num_threads(max(1, torch.get_num_threads()))
 
@@ -156,13 +157,13 @@ def main():
     y = np.array([r["label"] for r in index])
     spk = np.array([r["speaker_id"] for r in index])
     print(f"{len(index)} recordings ({(y == 0).sum()} healthy, {(y == 1).sum()} pathological)")
-    mels, env, src = cached_features(index)
-    if args.matched:
-        keep = age_sex_matched(np.array([r["age"] for r in index]),
-                               np.array([r["sex"] for r in index]), y, seed=args.seed)
+    mels, env, src = cached_features(index)      # always on the full index (shared cache)
+    if args.matched or args.svd_clean:
+        keep = subset_positions(index, args)
         index = [index[i] for i in keep]
         mels, env, src, y, spk = [mels[i] for i in keep], env[keep], src[keep], y[keep], spk[keep]
-        print(f"P6 age/sex-matched subset: {len(y)} recordings ({(y == 0).sum()} healthy)")
+        print(f"subset (clean={args.svd_clean}, matched={args.matched}, year={args.match_year}): "
+              f"{len(y)} recordings ({(y == 0).sum()} healthy)")
     feats_of = {"cnn": env[:, :0], "envelope": env, "source": src,
                 "full": np.hstack([env, src])}
 

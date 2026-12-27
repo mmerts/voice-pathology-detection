@@ -45,3 +45,16 @@ Cite: M. Pützer and W. J. Barry, *Saarbrücken Voice Database* (v2), Zenodo, 20
 
 Cite: U. Cesari *et al.*, "A new database of healthy and pathological voices,"
 *Computers & Electrical Engineering*, vol. 68, pp. 310–321, 2018.
+
+## AVFAD (supplementary external test)
+
+- Advanced Voice Function Assessment Databases, University of Aveiro; available on request, CC BY-NC-ND 4.0.
+- No recording, per-speaker row or per-speaker score is stored in this repository. Layout: `src/vpd/data/avfad.py`.
+
+Cite: L. M. T. Jesus *et al.*, "The Advanced Voice Function Assessment Databases (AVFAD)," in
+*Advances in Speech-Language Pathology*, IntechOpen, 2017, doi:10.5772/intechopen.69643.
+
+## PVQD (small external check)
+
+- Perceptual Voice Qualities Database v4, Mendeley Data, doi:10.17632/9dz247gnyb.4, CC BY 4.0.
+- Selection rules: `docs/pvqd_protocol.md`. Layout: `src/vpd/data/pvqd.py`.

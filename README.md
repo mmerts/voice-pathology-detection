@@ -8,6 +8,10 @@ F0/jitter/shimmer) and combined with a small CNN in a late-fusion model. An MFCC
 is the baseline. Training uses the Saarbrücken Voice Database (SVD) with speaker-independent
 folds; the VOICED database is a fully external test set.
 
+**Final report:** [`docs/report/report.pdf`](docs/report/report.pdf) (numbers from
+`scripts/report_tables.py`; PVQD from `scripts/run_pvqd.py --summary`; sex-balanced training, in `docs/results.md`,
+from `scripts/analyze.py`).
+
 Proposal: [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
 
 ![Pipeline](docs/proposal/fig_pipeline.png)
@@ -22,7 +26,9 @@ Proposal: [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
 - [x] Results for P1, P2, P4, P5, P6 over three seeds: [`docs/results.md`](docs/results.md)
 - [x] Per-sex analysis (P3) from saved scores (`scripts/analyze.py`) and sex-balanced training
   (`scripts/run_sexbal.py`, with a size-matched random control)
-- [ ] Final paper and presentation
+- [x] Cleaned SVD set (one recording per speaker, [`docs/svd_cleaning.md`](docs/svd_cleaning.md)), used in the report
+- [x] Final paper: [`docs/report/`](docs/report/)
+- [ ] Presentation
 
 ## Setup
 
@@ -47,6 +53,21 @@ python scripts/fig_logmel.py                   # docs/figures/logmel_pair.png
 python scripts/analyze.py                      # tables, per-sex results (P3), seed statistics
 ```
 
+Runs used in the final report (cleaned SVD; repeat for seeds 0, 1, 2):
+
+```bash
+python scripts/run_baseline.py --svd-clean --seed 0                          # GMM, 5-fold
+python scripts/run_baseline.py --svd-clean --matched --seed 0                # age/sex matched
+python scripts/run_baseline.py --svd-clean --matched --match-year --seed 0   # + recording period
+python scripts/run_fusion.py --svd-clean --seed 0                            # same three for the neural models
+python scripts/run_fusion.py --svd-clean --matched --seed 0
+python scripts/run_fusion.py --svd-clean --matched --match-year --seed 0
+python scripts/run_cross.py --svd-clean --components 4 --seed 0              # SVD -> VOICED
+python scripts/run_avfad.py --svd-clean --seed 0                             # SVD -> AVFAD (data on request)
+python scripts/run_pvqd.py --seed 0                                          # SVD -> PVQD (docs/pvqd_protocol.md)
+python scripts/report_tables.py --figure                                     # tables and Fig. 3 of the report
+```
+
 Every run writes its per-recording scores to `runs/*.npz`; `analyze.py` only reads those files.
 
 ## Project layout
@@ -67,9 +88,14 @@ scripts/                 data download, experiment runners, analysis
 tests/                   unit tests for every hand-written block
 data/README.md           how to obtain the data
 docs/proposal/           proposal (LaTeX source, figure, PDF)
+docs/report/             final report (LaTeX source, figures, PDF)
+experiments/             resumable driver for the long runs, run validation, summary tables
 ```
 
 ## Evaluation protocols
+
+The counts and scores in this section and in `docs/results.md` are for all 2041 SVD recordings, before
+cleaning. The report uses the cleaned set of 1460 speakers; the conclusions are the same.
 
 - **P1:** speaker-independent stratified 5-fold cross-validation on SVD.
 - **P2:** train on SVD resampled to 8 kHz, test on VOICED without fine-tuning.
