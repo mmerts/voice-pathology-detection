@@ -34,7 +34,7 @@ data/
 - Some sessions carry a note in `remarks/<session>-remarks.txt`, for example that the normal-pitch
   /a/ was also labelled as low pitch.
 
-Cite: M. Pützer and W. J. Barry, *Saarbrücken Voice Database* (v2), Zenodo, 2008.
+Cite: M. Pützer and W. J. Barry, *Saarbrücken Voice Database*, Zenodo, 2008.
 
 ## VOICED
 

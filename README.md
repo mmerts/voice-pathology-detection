@@ -85,7 +85,7 @@ src/vpd/
   models/gmm_baseline.py MFCC–GMM baseline                                   (L11)
   models/fusion.py       CNN + MLP late fusion
 scripts/                 data download, experiment runners, analysis
-tests/                   unit tests for every hand-written block
+tests/                   unit tests for every signal-processing block
 data/README.md           how to obtain the data
 docs/proposal/           proposal (LaTeX source, figure, PDF)
 docs/report/             final report (LaTeX source, figures, PDF)
